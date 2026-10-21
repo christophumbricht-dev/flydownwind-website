@@ -218,7 +218,7 @@ ${faq([
   ["What does Downwind show about the last 90 days?", "Downwind counts your logged take-offs and landings of the last 90 days – numbers only. It does not tell you whether you may carry passengers: check your licence, EASA FCL.060 and FCL.740.A and your official logbook."],
   ["How do I delete my account?", "In the app: <b>Settings → Account → Delete account</b>. Your account, flights, tracks, photos, messages and all other data are deleted at once. Export first if you want to keep anything (<b>Settings → Data</b>: CSV, PDF, GPX, JSON)."],
   ["How do I report content or block a pilot?", "Tap <b>Report</b> on a flight, comment, chat message, review or profile. Moderators look at reports within 24 hours. On a pilot's profile you can also <b>Block pilot</b>."],
-  ["Who sees my flights?", "Only confirmed wingmen (both of you agreed), passengers you tagged, or only you – you choose per flight. Start and end of the track can be hidden (500 m)."],
+  ["Who sees my flights?", "Only confirmed wingmen (both of you agreed), passengers you tagged, or only you – you choose per flight."],
   ["Is there an Android app?", "Not yet – but Downwind runs in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (Android, computer). Same account, same wingmen; in Chrome tap ⋮ → <b>Add to home screen</b>. Automatic recording works only in the iPhone app – record with your EFB app and import the track."],
   ["I fly as a passenger – can I use Downwind?", "Yes. Choose <b>I fly along as passenger</b> when you start, or the role <b>Passenger</b> for a flight (with the pilot’s name, also when the pilot does not use Downwind). Your passenger flights get their own logbook and count for airfields, sectors and routes – never for a pilot logbook, PIC time or the 90-day rule."],
   ["Can I log airline flights?", "Yes, just for fun: role <b>Airline flight</b> with flight number and airline. Downwind suggests it by itself for very fast or high flights. Airline flights are only visible to you and count for nothing."],
@@ -238,7 +238,7 @@ ${faq([
   ["Was zeigt Downwind zu den letzten 90 Tagen?", "Downwind zählt deine erfassten Starts und Landungen der letzten 90 Tage – nur Zahlen. Ob du Passagiere mitnehmen darfst, sagt die App nicht: massgebend sind deine Lizenz, EASA FCL.060 und FCL.740.A und dein offizielles Flugbuch."],
   ["Wie lösche ich mein Konto?", "In der App: <b>Einstellungen → Konto → Konto löschen</b>. Konto, Flüge, Tracks, Fotos, Nachrichten und alle anderen Daten werden sofort gelöscht. Exportiere vorher, was du behalten willst (<b>Einstellungen → Daten</b>: CSV, PDF, GPX, JSON)."],
   ["Wie melde ich Inhalte oder blockiere einen Piloten?", "Tippe bei einem Flug, Kommentar, einer Chatnachricht, Bewertung oder einem Profil auf <b>Melden</b>. Moderatoren schauen Meldungen innert 24 Stunden an. Im Profil eines Piloten kannst du ihn auch <b>blockieren</b>."],
-  ["Wer sieht meine Flüge?", "Nur bestätigte Wingmen (ihr habt beide zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug. Anfang und Ende des Tracks können ausgeblendet werden (500 m)."],
+  ["Wer sieht meine Flüge?", "Nur bestätigte Wingmen (ihr habt beide zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug."],
   ["Gibt es eine Android-App?", "Noch nicht – aber Downwind läuft im Browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (Android, Computer). Gleiches Konto, gleiche Wingmen; in Chrome ⋮ → <b>Zum Startbildschirm hinzufügen</b>. Die automatische Aufzeichnung gibt es nur in der iPhone-App – zeichne mit deiner EFB-App auf und importiere den Track."],
   ["Ich fliege als Passagier mit – kann ich Downwind nutzen?", "Ja. Wähle beim Start <b>Ich fliege als Passagier/in mit</b> oder bei einem Flug die Rolle <b>Passagier</b> (mit dem Namen des Piloten, auch wenn er Downwind nicht nutzt). Deine Passagierflüge bekommen ein eigenes Flugbuch und zählen für Flugplätze, Sektoren und Routen – nie für ein Piloten-Flugbuch, PIC-Zeit oder die 90-Tage-Regel."],
   ["Kann ich Linienflüge erfassen?", "Ja, zum Spass: Rolle <b>Linienflug</b> mit Flugnummer und Airline. Bei sehr schnellen oder hohen Flügen schlägt Downwind das selbst vor. Linienflüge siehst nur du, und sie zählen nirgends."],
@@ -315,7 +315,7 @@ const privacy = {
 
 <h2>5. Who sees what</h2>
 <ul>
-<li>Flights, tracks, photos and statistics are visible to <b>confirmed wingmen</b> (both agreed), to tagged passengers, or only to you – you choose per flight. You can hide the first and last 500 m of every track.</li>
+<li>Flights, tracks, photos and statistics are visible to <b>confirmed wingmen</b> (both agreed), to tagged passengers, or only to you – you choose per flight.</li>
 <li>Pilots who are not your wingmen see your name and profile photo, so they can send you a request. Earned badges and collected routes (not the flights behind them) can be seen by signed-in pilots.</li>
 <li>Airfield reviews, airfield photos and aircraft directory entries are visible to all signed-in pilots, with your name. Club members see club content; fly-out events are visible according to the visibility you choose (club, wingmen or public).</li>
 <li>A live link or souvenir link can be opened by anyone who has the link, until it ends or you revoke it.</li>
@@ -410,7 +410,7 @@ const privacy = {
 
 <h2>5. Wer was sieht</h2>
 <ul>
-<li>Flüge, Tracks, Fotos und Statistiken sehen <b>bestätigte Wingmen</b> (beide haben zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug. Die ersten und letzten 500 m jedes Tracks kannst du ausblenden.</li>
+<li>Flüge, Tracks, Fotos und Statistiken sehen <b>bestätigte Wingmen</b> (beide haben zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug.</li>
 <li>Piloten, die nicht deine Wingmen sind, sehen deinen Namen und dein Profilbild, damit sie dir eine Anfrage schicken können. Erreichte Abzeichen und gesammelte Routen (nicht die Flüge dahinter) können angemeldete Piloten sehen.</li>
 <li>Flugplatz-Bewertungen, -Fotos und Einträge im Flugzeugverzeichnis sehen alle angemeldeten Piloten, mit deinem Namen. Clubmitglieder sehen die Inhalte des Clubs; Ausflüge sind so sichtbar, wie du es wählst (Club, Wingmen oder öffentlich).</li>
 <li>Einen Live-Link oder Erinnerungs-Link kann öffnen, wer den Link hat – bis er endet oder du ihn widerrufst.</li>
