@@ -311,6 +311,8 @@ const privacy = {
 <li><b>While recording</b> a flight (started by you or automatically), the app uses GPS to record the track – also in the background.</li>
 <li><b>Auto-record</b> (optional, permission "Always"): outside airfields Downwind uses no GPS; iOS only tells the app when you enter an area of about 2 km around a nearby airfield (geofence). Near an airfield, GPS detects taxiing, take-off and landing.</li>
 <li>After landing, a recorded flight stays a <b>private draft</b> on your phone until you review and share it. You can turn auto-record off or pause it at any time.</li>
+<li><b>Motion &amp; Fitness</b> (iPhone, only with auto-record): to tell car and train rides from flights, Downwind asks iOS whether the phone was in a vehicle during a recording. This is checked on your phone only; nothing about your motion is sent to us. A recording that turns out to be a drive is not kept.</li>
+<li>To check that a recording was really a flight, the app also loads terrain heights (AWS Open Data) for the area of the recording.</li>
 </ul>
 
 <h2>5. Who sees what</h2>
@@ -406,6 +408,8 @@ const privacy = {
 <li><b>Während der Aufzeichnung</b> eines Flugs (von dir oder automatisch gestartet) verwendet die App GPS für den Track – auch im Hintergrund.</li>
 <li><b>Automatische Aufzeichnung</b> (freiwillig, Freigabe «Immer»): Ausserhalb von Flugplätzen verwendet Downwind kein GPS; iOS meldet der App nur, wenn du einen Bereich von etwa 2 km um einen nahen Flugplatz betrittst (Geofence). Beim Flugplatz erkennt GPS Rollen, Start und Landung.</li>
 <li>Nach der Landung bleibt ein aufgezeichneter Flug ein <b>privater Entwurf</b> auf deinem Handy, bis du ihn prüfst und teilst. Du kannst die automatische Aufzeichnung jederzeit ausschalten oder pausieren.</li>
+<li><b>Bewegung &amp; Fitness</b> (iPhone, nur mit automatischer Aufzeichnung): Um Auto- und Zugfahrten von Flügen zu unterscheiden, fragt Downwind iOS, ob das Handy während einer Aufzeichnung in einem Fahrzeug war. Das wird nur auf deinem Handy geprüft; nichts über deine Bewegung wird an uns gesendet. Eine Aufzeichnung, die eine Fahrt war, wird nicht behalten.</li>
+<li>Um zu prüfen, ob eine Aufzeichnung wirklich ein Flug war, lädt die App zudem Geländehöhen (AWS Open Data) für das Gebiet der Aufzeichnung.</li>
 </ul>
 
 <h2>5. Wer was sieht</h2>
