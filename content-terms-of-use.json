@@ -1,14 +1,15 @@
 {
  "en": {
   "title": "Terms of use",
-  "draft": "Draft – not in force yet. To be checked by a lawyer before the public release (January 2027).",
-  "stand": "Version 1 (draft), 12 October 2026",
+  "draft": "",
+  "stand": "Version 1, 8 December 2026",
   "sections": [
    [
     "1. Who we are",
     [
-     "Downwind is provided by QNH GmbH, [address – to be filled in after the company is founded], Switzerland (\"we\"). Contact: hello@flydownwind.ch.",
-     "These terms apply to the Downwind app for iPhone, the web version on flydownwind.app and the website flydownwind.ch."
+     "Downwind is provided by Christoph Umbricht, Huebacherstrasse 18, 5417 Untersiggenthal, Switzerland (\"we\"). Contact: hello@flydownwind.ch.",
+     "These terms apply to the Downwind app for iPhone, the web version on flydownwind.app and the website flydownwind.ch.",
+     "We may transfer Downwind, together with these terms and your account, to a company we control (for example a Swiss GmbH). We tell you in the app before that happens; your rights under these terms stay the same."
     ]
    ],
    [
@@ -56,7 +57,8 @@
    [
     "8. Prices",
     [
-     "The beta is free. Later, some extra features may be offered as a paid subscription (Downwind Pro) through the App Store; prices and conditions are shown before you buy. Everything that is about safety or brings pilots together stays free."
+     "Downwind is free. All features, including Downwind Pro, are currently free for everyone.",
+     "If we offer paid features later, we tell you in the app in advance and show prices and conditions before you buy. You are never charged without an active purchase in the App Store. Everything that is about safety or brings pilots together stays free."
     ]
    ],
    [
@@ -80,21 +82,22 @@
    [
     "12. Law and place of jurisdiction",
     [
-     "Swiss law applies. Place of jurisdiction is the seat of the operator, unless mandatory law (e.g. consumer protection in your country) says otherwise."
+     "Swiss law applies. Place of jurisdiction is Baden (canton of Aargau), unless mandatory law (e.g. consumer protection in your country) says otherwise."
     ]
    ]
   ]
  },
  "de": {
   "title": "Nutzungsbedingungen",
-  "draft": "Entwurf – noch nicht in Kraft. Vor dem öffentlichen Release (Januar 2027) von einer Anwältin oder einem Anwalt zu prüfen.",
-  "stand": "Version 1 (Entwurf), 12. Oktober 2026",
+  "draft": "",
+  "stand": "Version 1, 8. Dezember 2026",
   "sections": [
    [
     "1. Wer wir sind",
     [
-     "Downwind wird betrieben von der QNH GmbH, [Adresse – nach der Gründung eintragen], Schweiz («wir»). Kontakt: hello@flydownwind.ch.",
-     "Diese Bedingungen gelten für die Downwind-App für iPhone, die Web-Version auf flydownwind.app und die Website flydownwind.ch."
+     "Downwind wird betrieben von Christoph Umbricht, Huebacherstrasse 18, 5417 Untersiggenthal, Schweiz («wir»). Kontakt: hello@flydownwind.ch.",
+     "Diese Bedingungen gelten für die Downwind-App für iPhone, die Web-Version auf flydownwind.app und die Website flydownwind.ch.",
+     "Wir können Downwind zusammen mit diesen Bedingungen und deinem Konto an eine Firma übertragen, die wir kontrollieren (zum Beispiel eine Schweizer GmbH). Wir informieren dich vorher in der App; deine Rechte aus diesen Bedingungen bleiben gleich."
     ]
    ],
    [
@@ -142,7 +145,8 @@
    [
     "8. Preise",
     [
-     "Die Beta ist gratis. Später können einzelne Zusatzfunktionen als Abo (Downwind Pro) über den App Store angeboten werden; Preise und Bedingungen siehst du vor dem Kauf. Alles, was der Sicherheit dient oder Piloten verbindet, bleibt gratis."
+     "Downwind ist gratis. Alle Funktionen, auch Downwind Pro, sind zurzeit für alle gratis.",
+     "Bieten wir später kostenpflichtige Funktionen an, informieren wir dich vorher in der App und zeigen Preise und Bedingungen vor dem Kauf. Bezahlt wird nie ohne aktiven Kauf im App Store. Alles, was der Sicherheit dient oder Piloten verbindet, bleibt gratis."
     ]
    ],
    [
@@ -166,7 +170,7 @@
    [
     "12. Recht und Gerichtsstand",
     [
-     "Es gilt Schweizer Recht. Gerichtsstand ist der Sitz der Betreiberin, soweit nicht zwingendes Recht (z. B. der Konsumentenschutz in deinem Land) etwas anderes vorsieht."
+     "Es gilt Schweizer Recht. Gerichtsstand ist Baden (Kanton Aargau), soweit nicht zwingendes Recht (z. B. der Konsumentenschutz in deinem Land) etwas anderes vorsieht."
     ]
    ]
   ]

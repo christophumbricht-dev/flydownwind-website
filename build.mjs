@@ -57,12 +57,12 @@ const signupDialog = lang => { const t = SIGNUP[lang], pv = lang === "de" ? "/de
 const T = {
   en: {
     nav: { home: "Home", beta: "Beta", support: "Support", privacy: "Privacy" }, other: "Deutsch",
-    foot: { nav: "Downwind is not for navigation.", privacy: "Privacy", terms: "Beta terms", support: "Support", imprint: "Imprint", made: "Made in Switzerland" },
+    foot: { nav: "Downwind is not for navigation.", privacy: "Privacy", terms: "Beta terms", tou: "Terms of use", support: "Support", imprint: "Imprint", made: "Made in Switzerland" },
     skip: "Skip to content",
   },
   de: {
     nav: { home: "Start", beta: "Beta", support: "Hilfe", privacy: "Datenschutz" }, other: "English",
-    foot: { nav: "Downwind ist nicht zur Navigation bestimmt.", privacy: "Datenschutz", terms: "Beta-Bedingungen", support: "Hilfe", imprint: "Impressum", made: "Gemacht in der Schweiz" },
+    foot: { nav: "Downwind ist nicht zur Navigation bestimmt.", privacy: "Datenschutz", terms: "Beta-Bedingungen", tou: "Nutzungsbedingungen", support: "Hilfe", imprint: "Impressum", made: "Gemacht in der Schweiz" },
     skip: "Zum Inhalt",
   },
 };
@@ -107,7 +107,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <main id="main">
 ${body}
 </main>
-<footer class="foot"><div class="wrap"><b>${t.foot.nav}</b><a href="${url(lang, "privacy")}">${t.foot.privacy}</a><a href="${url(lang, "terms")}">${t.foot.terms}</a><a href="${url(lang, "support")}">${t.foot.support}</a><a href="${url(lang, "imprint")}">${t.foot.imprint}</a><span>© 2026 Downwind · ${t.foot.made}</span></div></footer>
+<footer class="foot"><div class="wrap"><b>${t.foot.nav}</b><a href="${url(lang, "privacy")}">${t.foot.privacy}</a><a href="${url(lang, "terms-of-use")}">${t.foot.tou}</a><a href="${url(lang, "terms")}">${t.foot.terms}</a><a href="${url(lang, "support")}">${t.foot.support}</a><a href="${url(lang, "imprint")}">${t.foot.imprint}</a><span>© 2026 Downwind · ${t.foot.made}</span></div></footer>
 ${signupDialog(lang)}
 </body>
 </html>
@@ -533,12 +533,12 @@ It is a synthetic track, not a real flight.</p>
 <li>Choose <b>Import track</b>, tap <b>tap to choose a file</b> and pick <b>downwind-sample-circuits.gpx</b> from Downloads.</li>
 <li>Check the flight and save it – it appears in the logbook and on the map.</li></ol>
 <p class="muted">Downwind is a social flight log and is not for navigation.</p></div>` }));
-// terms of use (draft, app-review-oktober D1): noindex, not linked, not in the sitemap – released by Christoph after the legal check
+// terms of use (version 1, released 8 Dec 2026: private operator Christoph Umbricht, app free): linked in the footer, in the sitemap
 const TOU = JSON.parse(fs.readFileSync(path.join(ROOT, "content-terms-of-use.json"), "utf8"));
 const touHtml = x => x.sections.map(([h, ps]) => `<h2>${h}</h2>${ps.map(q => `<p>${q.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`).join("")}`).join("\n");
 for (const lang of ["en", "de"]) { const x = TOU[lang];
-  out(path.join(lang === "de" ? "de" : "", "terms-of-use", "index.html"), layout({ lang, page: "terms-of-use", noindex: true, title: `Downwind – ${x.title}`, desc: x.title,
-    body: `<div class="wrap prose"><p class="note"><b>${x.draft}</b></p><h1>${x.title}</h1><p class="muted">${x.stand}</p>${touHtml(x)}</div>` })); }
+  out(path.join(lang === "de" ? "de" : "", "terms-of-use", "index.html"), layout({ lang, page: "terms-of-use", title: `Downwind – ${x.title}`, desc: x.title,
+    body: `<div class="wrap prose">${x.draft ? `<p class="note"><b>${x.draft}</b></p>` : ""}<h1>${x.title}</h1><p class="muted">${x.stand}</p>${touHtml(x)}</div>` })); urls.push(SITE + url(lang, "terms-of-use")); }
 out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 out("CNAME", "flydownwind.ch\n");
