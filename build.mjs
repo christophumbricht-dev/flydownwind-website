@@ -5,8 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SITE = "https://flydownwind.ch";
-const UPDATED = { en: "11 October 2026", de: "11. Oktober 2026" };
-const POLICY_VERSION = { en: "0.9 (draft)", de: "0.9 (Entwurf)" };
+const UPDATED = { en: "11 December 2026", de: "11. Dezember 2026" };
+const POLICY_VERSION = { en: "1.0", de: "1.0" };   // version 1: released 11 Dec 2026 for the public launch (private operator)
 const MAIL = { hello: "hello@flydownwind.ch" };
 // beta sign-up form → Supabase function beta_signup() (public anon key, like in the app; the table is readable by admins only)
 const SB = { url: "https://zjtezzimjqtcvvjkldlk.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqdGV6emltanF0Y3Z2amtsZGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExMzM2MzQsImV4cCI6MjEwNjcwOTYzNH0.Uw-d5YKEWScnpUp25WQw7mfTMgFzOf6Vy9-ogvbQa2k" };
@@ -271,7 +271,7 @@ const imprint = {
 const privacy = {
   en: () => ({
     title: "Downwind – Privacy policy", desc: "How Downwind handles your data (Swiss revDSG and EU GDPR).",
-    body: `<div class="wrap prose"><!-- ENTWURF von Claude, keine Rechtsberatung. Vor dem Veröffentlichen rechtlich prüfen lassen (revDSG/DSGVO). -->
+    body: `<div class="wrap prose">
 <h1>Privacy policy</h1>
 <p class="muted">Last updated: ${UPDATED.en} · Version ${POLICY_VERSION.en}</p>
 <p>This policy explains which personal data the Downwind app and this website process, why, and what rights you have. It follows the Swiss Federal Act on Data Protection (revDSG/nDSG) and, for users in the EU/EEA, the General Data Protection Regulation (GDPR).</p>
@@ -313,11 +313,12 @@ const privacy = {
 <li>After landing, a recorded flight stays a <b>private draft</b> on your phone until you review and share it. You can turn auto-record off or pause it at any time.</li>
 <li><b>Motion &amp; Fitness</b> (iPhone, only with auto-record): to tell car and train rides from flights, Downwind asks iOS whether the phone was in a vehicle during a recording. This is checked on your phone only; nothing about your motion is sent to us. A recording that turns out to be a drive is not kept.</li>
 <li>To check that a recording was really a flight, the app also loads terrain heights (AWS Open Data) for the area of the recording.</li>
+<li><b>Android:</b> Downwind records only after you tap "Start recording" and stops when you tap "Stop"; a notification is shown the whole time. There is no automatic recording on Android yet, and Downwind does not use your location in the background otherwise.</li>
 </ul>
 
 <h2>5. Who sees what</h2>
 <ul>
-<li>Flights, tracks, photos and statistics are visible to <b>confirmed wingmen</b> (both agreed), to tagged passengers, or only to you – you choose per flight.</li>
+<li>Flights, tracks, photos and statistics are visible to <b>confirmed wingmen</b> (both agreed), to tagged passengers, or only to you – you choose per flight. New flights are visible to your wingmen unless you choose otherwise.</li>
 <li>Pilots who are not your wingmen see your name and profile photo, so they can send you a request. Earned badges and collected routes (not the flights behind them) can be seen by signed-in pilots.</li>
 <li>Airfield reviews, airfield photos and aircraft directory entries are visible to all signed-in pilots, with your name. Club members see club content; fly-out events are visible according to the visibility you choose (club, wingmen or public).</li>
 <li>A live link or souvenir link can be opened by anyone who has the link, until it ends or you revoke it.</li>
@@ -333,6 +334,7 @@ const privacy = {
 <ul>
 <li><b>Supabase</b> (database, sign-in, file storage, server functions) – servers in the <b>EU (Frankfurt, Germany)</b>. Supabase Inc. is based in the USA; data transfers are covered by the EU standard contractual clauses.</li>
 <li><b>Apple</b> – App Store / TestFlight distribution, Apple Push Notification service, Sign in with Apple (if you use it).</li>
+<li><b>Google</b> – Google Play distribution (Android).</li>
 <li><b>Google Firebase Cloud Messaging</b> – delivers push notifications to your device (push token and the notification content). Sign in with Google (if offered and you use it).</li>
 <li><b>Map tiles:</b> swisstopo (Swiss Federal Office of Topography), OpenFreeMap / OpenStreetMap, terrain data from AWS Open Data. Your device loads map images directly from these services, so they see your IP address and the map area.</li>
 <li><b>Weather:</b> aviationweather.gov (NOAA) – after a flight our server fetches the METAR and TAF of that time for the departure and destination airfield, shown in your logbook as a reminder; only airfield codes and times are sent, no personal data.</li>
@@ -368,7 +370,7 @@ const privacy = {
   }),
   de: () => ({
     title: "Downwind – Datenschutzerklärung", desc: "Wie Downwind mit deinen Daten umgeht (revDSG und DSGVO).",
-    body: `<div class="wrap prose"><!-- ENTWURF von Claude, keine Rechtsberatung. Vor dem Veröffentlichen rechtlich prüfen lassen (revDSG/DSGVO). -->
+    body: `<div class="wrap prose">
 <h1>Datenschutzerklärung</h1>
 <p class="muted">Stand: ${UPDATED.de} · Version ${POLICY_VERSION.de}</p>
 <p>Diese Erklärung zeigt, welche Personendaten die App Downwind und diese Website bearbeiten, wozu, und welche Rechte du hast. Sie richtet sich nach dem Schweizer Datenschutzgesetz (revDSG/nDSG) und für Nutzerinnen und Nutzer in der EU/im EWR nach der Datenschutz-Grundverordnung (DSGVO).</p>
@@ -410,11 +412,12 @@ const privacy = {
 <li>Nach der Landung bleibt ein aufgezeichneter Flug ein <b>privater Entwurf</b> auf deinem Handy, bis du ihn prüfst und teilst. Du kannst die automatische Aufzeichnung jederzeit ausschalten oder pausieren.</li>
 <li><b>Bewegung &amp; Fitness</b> (iPhone, nur mit automatischer Aufzeichnung): Um Auto- und Zugfahrten von Flügen zu unterscheiden, fragt Downwind iOS, ob das Handy während einer Aufzeichnung in einem Fahrzeug war. Das wird nur auf deinem Handy geprüft; nichts über deine Bewegung wird an uns gesendet. Eine Aufzeichnung, die eine Fahrt war, wird nicht behalten.</li>
 <li>Um zu prüfen, ob eine Aufzeichnung wirklich ein Flug war, lädt die App zudem Geländehöhen (AWS Open Data) für das Gebiet der Aufzeichnung.</li>
+<li><b>Android:</b> Downwind zeichnet erst auf, wenn du «Aufzeichnung starten» tippst, und hört auf, wenn du «Stopp» tippst; währenddessen ist immer eine Mitteilung sichtbar. Eine automatische Aufzeichnung gibt es auf Android noch nicht, und sonst verwendet Downwind deinen Standort nicht im Hintergrund.</li>
 </ul>
 
 <h2>5. Wer was sieht</h2>
 <ul>
-<li>Flüge, Tracks, Fotos und Statistiken sehen <b>bestätigte Wingmen</b> (beide haben zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug.</li>
+<li>Flüge, Tracks, Fotos und Statistiken sehen <b>bestätigte Wingmen</b> (beide haben zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug. Neue Flüge sehen deine Wingmen, ausser du wählst etwas anderes.</li>
 <li>Piloten, die nicht deine Wingmen sind, sehen deinen Namen und dein Profilbild, damit sie dir eine Anfrage schicken können. Erreichte Abzeichen und gesammelte Routen (nicht die Flüge dahinter) können angemeldete Piloten sehen.</li>
 <li>Flugplatz-Bewertungen, -Fotos und Einträge im Flugzeugverzeichnis sehen alle angemeldeten Piloten, mit deinem Namen. Clubmitglieder sehen die Inhalte des Clubs; Ausflüge sind so sichtbar, wie du es wählst (Club, Wingmen oder öffentlich).</li>
 <li>Einen Live-Link oder Erinnerungs-Link kann öffnen, wer den Link hat – bis er endet oder du ihn widerrufst.</li>
@@ -430,6 +433,7 @@ const privacy = {
 <ul>
 <li><b>Supabase</b> (Datenbank, Anmeldung, Dateispeicher, Serverfunktionen) – Server in der <b>EU (Frankfurt, Deutschland)</b>. Supabase Inc. hat ihren Sitz in den USA; Übermittlungen sind durch die EU-Standardvertragsklauseln abgesichert.</li>
 <li><b>Apple</b> – Verteilung über App Store / TestFlight, Apple Push Notification service, «Mit Apple anmelden» (wenn du es nutzt).</li>
+<li><b>Google</b> – Verteilung über Google Play (Android).</li>
 <li><b>Google Firebase Cloud Messaging</b> – stellt Push-Mitteilungen auf dein Gerät zu (Push-Token und Inhalt der Mitteilung). Anmeldung mit Google (wenn angeboten und von dir genutzt).</li>
 <li><b>Kartenkacheln:</b> swisstopo (Bundesamt für Landestopografie), OpenFreeMap / OpenStreetMap, Geländedaten von AWS Open Data. Dein Gerät lädt die Kartenbilder direkt bei diesen Diensten; sie sehen deine IP-Adresse und den Kartenausschnitt.</li>
 <li><b>Wetter:</b> aviationweather.gov (NOAA) – nach einem Flug holt unser Server das METAR und den TAF von damals für Start- und Zielflugplatz, als Erinnerung in deinem Flugbuch; es werden nur Flugplatz-Codes und Zeiten übermittelt, keine Personendaten.</li>

@@ -30,9 +30,9 @@
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="30" height="30">Downwind</a>
 <nav class="main" aria-label="Main"><a href="/">Home</a><a href="/beta/">Beta</a><a href="/support/">Support</a><a href="/privacy/" aria-current="page">Privacy</a><a class="lang" href="/de/privacy/" hreflang="de" lang="de">Deutsch</a></nav></div></header>
 <main id="main">
-<div class="wrap prose"><!-- ENTWURF von Claude, keine Rechtsberatung. Vor dem Veröffentlichen rechtlich prüfen lassen (revDSG/DSGVO). -->
+<div class="wrap prose">
 <h1>Privacy policy</h1>
-<p class="muted">Last updated: 11 October 2026 · Version 0.9 (draft)</p>
+<p class="muted">Last updated: 11 December 2026 · Version 1.0</p>
 <p>This policy explains which personal data the Downwind app and this website process, why, and what rights you have. It follows the Swiss Federal Act on Data Protection (revDSG/nDSG) and, for users in the EU/EEA, the General Data Protection Regulation (GDPR).</p>
 
 <h2>1. Controller</h2>
@@ -72,11 +72,12 @@
 <li>After landing, a recorded flight stays a <b>private draft</b> on your phone until you review and share it. You can turn auto-record off or pause it at any time.</li>
 <li><b>Motion &amp; Fitness</b> (iPhone, only with auto-record): to tell car and train rides from flights, Downwind asks iOS whether the phone was in a vehicle during a recording. This is checked on your phone only; nothing about your motion is sent to us. A recording that turns out to be a drive is not kept.</li>
 <li>To check that a recording was really a flight, the app also loads terrain heights (AWS Open Data) for the area of the recording.</li>
+<li><b>Android:</b> Downwind records only after you tap "Start recording" and stops when you tap "Stop"; a notification is shown the whole time. There is no automatic recording on Android yet, and Downwind does not use your location in the background otherwise.</li>
 </ul>
 
 <h2>5. Who sees what</h2>
 <ul>
-<li>Flights, tracks, photos and statistics are visible to <b>confirmed wingmen</b> (both agreed), to tagged passengers, or only to you – you choose per flight.</li>
+<li>Flights, tracks, photos and statistics are visible to <b>confirmed wingmen</b> (both agreed), to tagged passengers, or only to you – you choose per flight. New flights are visible to your wingmen unless you choose otherwise.</li>
 <li>Pilots who are not your wingmen see your name and profile photo, so they can send you a request. Earned badges and collected routes (not the flights behind them) can be seen by signed-in pilots.</li>
 <li>Airfield reviews, airfield photos and aircraft directory entries are visible to all signed-in pilots, with your name. Club members see club content; fly-out events are visible according to the visibility you choose (club, wingmen or public).</li>
 <li>A live link or souvenir link can be opened by anyone who has the link, until it ends or you revoke it.</li>
@@ -92,6 +93,7 @@
 <ul>
 <li><b>Supabase</b> (database, sign-in, file storage, server functions) – servers in the <b>EU (Frankfurt, Germany)</b>. Supabase Inc. is based in the USA; data transfers are covered by the EU standard contractual clauses.</li>
 <li><b>Apple</b> – App Store / TestFlight distribution, Apple Push Notification service, Sign in with Apple (if you use it).</li>
+<li><b>Google</b> – Google Play distribution (Android).</li>
 <li><b>Google Firebase Cloud Messaging</b> – delivers push notifications to your device (push token and the notification content). Sign in with Google (if offered and you use it).</li>
 <li><b>Map tiles:</b> swisstopo (Swiss Federal Office of Topography), OpenFreeMap / OpenStreetMap, terrain data from AWS Open Data. Your device loads map images directly from these services, so they see your IP address and the map area.</li>
 <li><b>Weather:</b> aviationweather.gov (NOAA) – after a flight our server fetches the METAR and TAF of that time for the departure and destination airfield, shown in your logbook as a reminder; only airfield codes and times are sent, no personal data.</li>
