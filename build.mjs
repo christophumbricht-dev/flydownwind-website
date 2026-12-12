@@ -14,25 +14,27 @@ const LIVE = !!(STORE.ios || STORE.android);
 // beta sign-up form → Supabase function beta_signup() (public anon key, like in the app; the table is readable by admins only)
 const SB = { url: "https://zjtezzimjqtcvvjkldlk.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqdGV6emltanF0Y3Z2amtsZGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExMzM2MzQsImV4cCI6MjEwNjcwOTYzNH0.Uw-d5YKEWScnpUp25WQw7mfTMgFzOf6Vy9-ogvbQa2k" };
 const SIGNUP = {
-  en: { title: "Join the beta", intro: "Downwind is tested on the iPhone with Apple TestFlight. Leave your details and we will invite you by e-mail.",
-    first: "First name", last: "Last name", email: "E-mail", emailHint: "Ideally the e-mail of your Apple ID – the TestFlight invitation goes there.",
-    device: "Your phone", devOpts: [["iphone", "iPhone (TestFlight beta)"], ["android", "Android – web version"], ["other", "Computer / other – web version"]],
+  en: { title: "Join the beta", intro: "Downwind is tested on the iPhone with Apple TestFlight and on Android with a Google Play test. Leave your details and we will invite you by e-mail.",
+    first: "First name", last: "Last name", email: "E-mail", emailHint: "Ideally the e-mail of your Apple ID (iPhone) or Google account (Android) – the invitation goes there.",
+    device: "Your phone", devOpts: [["iphone", "iPhone (TestFlight beta)"], ["android", "Android (Google Play test)"], ["other", "Computer / other – web version"]],
     source: "How did you hear about Downwind?", choose: "Please choose", opts: [["instagram", "Instagram"], ["friends", "Friends / pilot colleagues"], ["airfield", "At the airfield"], ["club", "Club / flying group"], ["search", "Search (Google etc.)"], ["other", "Other"]],
     note: "Tell us more (optional)", notePh: "e.g. what you fly, where you are based, what you expect from Downwind",
     consent: "I agree that Downwind stores these details to invite me to the beta, and I accept the", termsLink: "beta terms", privacy: "Privacy policy",
     send: "Sign up", sending: "Sending …", cancel: "Close",
     okTitle: "Thank you!", ok: "We will invite you by e-mail via TestFlight in the next days. Tip: install <b>TestFlight</b> from the App Store already.",
-    okWeb: "There is no Android app yet – but you can start right away in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (same account, same wingmen; flights are imported from your EFB app). Tip: «Add to home screen».",
+    okWeb: "You can start right away in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (same account, same wingmen; flights are imported from your EFB app). Tip: «Add to home screen».",
+    okAndroid: "We will add you to the Android test in Google Play and send you the link by e-mail – it works with the e-mail of your Google account. Until then you can start in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a>.",
     guide: "Tester guide (PDF)", err: "That did not work. Please try again or write to", errBusy: "Many sign-ups right now – please try again in a few minutes or write to" },
-  de: { title: "Bei der Beta mitmachen", intro: "Downwind wird auf dem iPhone mit Apple TestFlight getestet. Hinterlass deine Angaben, wir laden dich per E-Mail ein.",
-    first: "Vorname", last: "Nachname", email: "E-Mail", emailHint: "Am besten die E-Mail deiner Apple-ID – dorthin kommt die TestFlight-Einladung.",
-    device: "Dein Handy", devOpts: [["iphone", "iPhone (TestFlight-Beta)"], ["android", "Android – Web-Version"], ["other", "Computer / anderes – Web-Version"]],
+  de: { title: "Bei der Beta mitmachen", intro: "Downwind wird auf dem iPhone mit Apple TestFlight und auf Android mit einem Google-Play-Test getestet. Hinterlass deine Angaben, wir laden dich per E-Mail ein.",
+    first: "Vorname", last: "Nachname", email: "E-Mail", emailHint: "Am besten die E-Mail deiner Apple-ID (iPhone) oder deines Google-Kontos (Android) – dorthin kommt die Einladung.",
+    device: "Dein Handy", devOpts: [["iphone", "iPhone (TestFlight-Beta)"], ["android", "Android (Google-Play-Test)"], ["other", "Computer / anderes – Web-Version"]],
     source: "Wie bist du auf Downwind gekommen?", choose: "Bitte wählen", opts: [["instagram", "Instagram"], ["friends", "Freunde / Fliegerkollegen"], ["airfield", "Am Flugplatz"], ["club", "Club / Fliegergruppe"], ["search", "Suche (Google usw.)"], ["other", "Anderes"]],
     note: "Erzähl uns mehr (freiwillig)", notePh: "z. B. was du fliegst, wo du stationiert bist, was du dir von Downwind wünschst",
     consent: "Ich bin einverstanden, dass Downwind diese Angaben speichert, um mich zur Beta einzuladen, und akzeptiere die", termsLink: "Beta-Bedingungen", privacy: "Datenschutz",
     send: "Anmelden", sending: "Wird gesendet …", cancel: "Schliessen",
     okTitle: "Danke!", ok: "Wir laden dich in den nächsten Tagen per E-Mail über TestFlight ein. Tipp: Installiere schon mal <b>TestFlight</b> aus dem App Store.",
-    okWeb: "Eine Android-App gibt es noch nicht – aber du kannst gleich im Browser loslegen: <a href=\"https://flydownwind.app\">flydownwind.app</a> (gleiches Konto, gleiche Wingmen; Flüge importierst du aus deiner EFB-App). Tipp: «Zum Startbildschirm hinzufügen».",
+    okWeb: "Du kannst gleich im Browser loslegen: <a href=\"https://flydownwind.app\">flydownwind.app</a> (gleiches Konto, gleiche Wingmen; Flüge importierst du aus deiner EFB-App). Tipp: «Zum Startbildschirm hinzufügen».",
+    okAndroid: "Wir nehmen dich in den Android-Test bei Google Play auf und schicken dir den Link per E-Mail – es braucht die E-Mail deines Google-Kontos. Bis dahin kannst du im Browser loslegen: <a href=\"https://flydownwind.app\">flydownwind.app</a>.",
     guide: "Testerheft (PDF)", err: "Das hat nicht geklappt. Versuch es nochmals oder schreib an", errBusy: "Gerade melden sich viele an – versuch es in ein paar Minuten nochmals oder schreib an" },
 };
 const signupDialog = lang => { const t = SIGNUP[lang], pv = lang === "de" ? "/de/privacy/" : "/privacy/", tv = lang === "de" ? "/de/terms/" : "/terms/";
@@ -52,7 +54,7 @@ const signupDialog = lang => { const t = SIGNUP[lang], pv = lang === "de" ? "/de
   <p class="signup-err" role="alert" hidden data-err="${t.err}" data-busy="${t.errBusy}"></p>
   <button class="btn" type="submit" data-sending="${t.sending}">${t.send}</button>
   </div>
-  <div class="signup-ok" hidden><h2>${t.okTitle}</h2><p class="ok-ios">${t.ok}</p><p class="ok-web" hidden>${t.okWeb}</p><p><a class="btn ghost" href="/beta/testerheft.pdf">${t.guide}</a></p></div>
+  <div class="signup-ok" hidden><h2>${t.okTitle}</h2><p class="ok-ios">${t.ok}</p><p class="ok-android" hidden>${t.okAndroid}</p><p class="ok-web" hidden>${t.okWeb}</p><p><a class="btn ghost" href="/beta/testerheft.pdf">${t.guide}</a></p></div>
 </form></dialog>
 <script src="/assets/signup.js" defer></script>`; };
 // beta testers are invited by e-mail only (TestFlight external group, no public link)
@@ -73,7 +75,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const url = (lang, p) => (lang === "de" ? "/de" : "") + (p ? `/${p}/` : "/");
 
 function layout({ lang, page, title, desc, body, noindex }) {
-  const t = T[lang], other = lang === "en" ? "de" : "en", rel = page === "404" ? "" : page;
+  const t = T[lang], other = lang === "en" ? "de" : "en", rel = page === "404" || page === "home" ? "" : page;
   const canon = SITE + url(lang, rel);
   const nav = ["", LIVE ? null : "beta", "support", "privacy"].filter(p => p !== null).map(p => `<a class="nav-${p || "home"}" href="${url(lang, p)}"${p === page || (p === "" && page === "home") ? ' aria-current="page"' : ""}>${t.nav[p || "home"]}</a>`).join("");
   return `<!doctype html>

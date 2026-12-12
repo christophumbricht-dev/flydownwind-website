@@ -35,9 +35,9 @@
     } catch { fail(false); }
     btn.disabled = false; btn.textContent = label;
   });
-  function done() {   // iPhone → TestFlight invitation follows; Android / computer → web version right away
-    const web = form.device.value !== "iphone";
-    form.querySelector(".ok-ios").hidden = web; form.querySelector(".ok-web").hidden = !web;
+  function done() {   // iPhone → TestFlight invitation; Android → Google Play test invitation; computer → web version right away
+    const dev = form.device.value;
+    form.querySelector(".ok-ios").hidden = dev !== "iphone"; form.querySelector(".ok-android").hidden = dev !== "android"; form.querySelector(".ok-web").hidden = dev === "iphone" || dev === "android";
     form.querySelector(".signup-body").hidden = true; form.querySelector(".signup-ok").hidden = false; form.reset();
   }
   dlg.addEventListener("close", () => { form.querySelector(".signup-body").hidden = false; form.querySelector(".signup-ok").hidden = true; err.hidden = true; });

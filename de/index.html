@@ -7,17 +7,17 @@
 (function(){var s=location.search,h=location.hash;if(/[?&]code=/.test(s)||/(access_token|error_description)=/.test(h))location.replace("https://flydownwind.app/"+s+h)})()</script>
 <title>Downwind – das soziale Flugbuch für Privatpiloten</title>
 <meta name="description" content="Flüge aufzeichnen, auf der Landeskarte sehen, EASA-Flugbuch führen und mit deinen Wingmen teilen. Gratis für iPhone und Android.">
-<link rel="canonical" href="https://flydownwind.ch/de/home/">
-<link rel="alternate" hreflang="en" href="https://flydownwind.ch/home/">
-<link rel="alternate" hreflang="de" href="https://flydownwind.ch/de/home/">
-<link rel="alternate" hreflang="x-default" href="https://flydownwind.ch/home/">
+<link rel="canonical" href="https://flydownwind.ch/de/">
+<link rel="alternate" hreflang="en" href="https://flydownwind.ch/">
+<link rel="alternate" hreflang="de" href="https://flydownwind.ch/de/">
+<link rel="alternate" hreflang="x-default" href="https://flydownwind.ch/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#CFE8FB">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Downwind">
 <meta property="og:title" content="Downwind – das soziale Flugbuch für Privatpiloten">
 <meta property="og:description" content="Flüge aufzeichnen, auf der Landeskarte sehen, EASA-Flugbuch führen und mit deinen Wingmen teilen. Gratis für iPhone und Android.">
-<meta property="og:url" content="https://flydownwind.ch/de/home/">
+<meta property="og:url" content="https://flydownwind.ch/de/">
 <meta property="og:image" content="https://flydownwind.ch/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 <body class="is-home">
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="top"><div class="wrap"><a class="brand" href="/de/"><img src="/assets/icon.svg" alt="" width="30" height="30">Downwind</a>
-<nav class="main" aria-label="Main"><a class="nav-home" href="/de/" aria-current="page">Start</a><a class="nav-beta" href="/de/beta/">Beta</a><a class="nav-support" href="/de/support/">Hilfe</a><a class="nav-privacy" href="/de/privacy/">Datenschutz</a><a class="lang" href="/home/" hreflang="en" lang="en">English</a></nav></div></header>
+<nav class="main" aria-label="Main"><a class="nav-home" href="/de/" aria-current="page">Start</a><a class="nav-beta" href="/de/beta/">Beta</a><a class="nav-support" href="/de/support/">Hilfe</a><a class="nav-privacy" href="/de/privacy/">Datenschutz</a><a class="lang" href="/" hreflang="en" lang="en">English</a></nav></div></header>
 <main id="main">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Downwind","alternateName":"Downwind – Fly / Log / Share","operatingSystem":"iOS, Android","applicationCategory":"TravelApplication","inLanguage":["en","de","fr","it","es"],"url":"https://flydownwind.ch/de/","image":"https://flydownwind.ch/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"author":{"@type":"Person","name":"Christoph Umbricht"}}</script><section class="hero-photo">
   <picture><source media="(max-width: 700px)" srcset="/assets/photos/hero-tall.webp"><img src="/assets/photos/hero-wide.webp" alt="" width="1800" height="1155" fetchpriority="high"></picture>
@@ -72,11 +72,11 @@ document.querySelectorAll("[data-demo-go]").forEach(function(b){b.onclick=functi
 <form method="dialog" class="signup-form" novalidate>
   <button class="signup-x" value="cancel" aria-label="Schliessen" formnovalidate>×</button>
   <div class="signup-body">
-  <h2 id="signupTitle">Bei der Beta mitmachen</h2><p class="muted">Downwind wird auf dem iPhone mit Apple TestFlight getestet. Hinterlass deine Angaben, wir laden dich per E-Mail ein.</p>
+  <h2 id="signupTitle">Bei der Beta mitmachen</h2><p class="muted">Downwind wird auf dem iPhone mit Apple TestFlight und auf Android mit einem Google-Play-Test getestet. Hinterlass deine Angaben, wir laden dich per E-Mail ein.</p>
   <div class="two"><label>Vorname<input name="first" autocomplete="given-name" required maxlength="60"></label>
   <label>Nachname<input name="last" autocomplete="family-name" required maxlength="60"></label></div>
-  <label>Dein Handy<select name="device" required><option value="iphone">iPhone (TestFlight-Beta)</option><option value="android">Android – Web-Version</option><option value="other">Computer / anderes – Web-Version</option></select></label>
-  <label>E-Mail<input name="email" type="email" autocomplete="email" required maxlength="200"><small>Am besten die E-Mail deiner Apple-ID – dorthin kommt die TestFlight-Einladung.</small></label>
+  <label>Dein Handy<select name="device" required><option value="iphone">iPhone (TestFlight-Beta)</option><option value="android">Android (Google-Play-Test)</option><option value="other">Computer / anderes – Web-Version</option></select></label>
+  <label>E-Mail<input name="email" type="email" autocomplete="email" required maxlength="200"><small>Am besten die E-Mail deiner Apple-ID (iPhone) oder deines Google-Kontos (Android) – dorthin kommt die Einladung.</small></label>
   <label>Wie bist du auf Downwind gekommen?<select name="source" required><option value="">Bitte wählen</option><option value="instagram">Instagram</option><option value="friends">Freunde / Fliegerkollegen</option><option value="airfield">Am Flugplatz</option><option value="club">Club / Fliegergruppe</option><option value="search">Suche (Google usw.)</option><option value="other">Anderes</option></select></label>
   <label>Erzähl uns mehr (freiwillig)<textarea name="note" rows="3" maxlength="1000" placeholder="z. B. was du fliegst, wo du stationiert bist, was du dir von Downwind wünschst"></textarea></label>
   <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -84,7 +84,7 @@ document.querySelectorAll("[data-demo-go]").forEach(function(b){b.onclick=functi
   <p class="signup-err" role="alert" hidden data-err="Das hat nicht geklappt. Versuch es nochmals oder schreib an" data-busy="Gerade melden sich viele an – versuch es in ein paar Minuten nochmals oder schreib an"></p>
   <button class="btn" type="submit" data-sending="Wird gesendet …">Anmelden</button>
   </div>
-  <div class="signup-ok" hidden><h2>Danke!</h2><p class="ok-ios">Wir laden dich in den nächsten Tagen per E-Mail über TestFlight ein. Tipp: Installiere schon mal <b>TestFlight</b> aus dem App Store.</p><p class="ok-web" hidden>Eine Android-App gibt es noch nicht – aber du kannst gleich im Browser loslegen: <a href="https://flydownwind.app">flydownwind.app</a> (gleiches Konto, gleiche Wingmen; Flüge importierst du aus deiner EFB-App). Tipp: «Zum Startbildschirm hinzufügen».</p><p><a class="btn ghost" href="/beta/testerheft.pdf">Testerheft (PDF)</a></p></div>
+  <div class="signup-ok" hidden><h2>Danke!</h2><p class="ok-ios">Wir laden dich in den nächsten Tagen per E-Mail über TestFlight ein. Tipp: Installiere schon mal <b>TestFlight</b> aus dem App Store.</p><p class="ok-android" hidden>Wir nehmen dich in den Android-Test bei Google Play auf und schicken dir den Link per E-Mail – es braucht die E-Mail deines Google-Kontos. Bis dahin kannst du im Browser loslegen: <a href="https://flydownwind.app">flydownwind.app</a>.</p><p class="ok-web" hidden>Du kannst gleich im Browser loslegen: <a href="https://flydownwind.app">flydownwind.app</a> (gleiches Konto, gleiche Wingmen; Flüge importierst du aus deiner EFB-App). Tipp: «Zum Startbildschirm hinzufügen».</p><p><a class="btn ghost" href="/beta/testerheft.pdf">Testerheft (PDF)</a></p></div>
 </form></dialog>
 <script src="/assets/signup.js" defer></script>
 </body>

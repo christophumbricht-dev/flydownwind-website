@@ -22,7 +22,7 @@ nav.main a[aria-current=page]{color:var(--ink);background:var(--soft)}
 nav.main a.lang{border:1px solid var(--line);color:var(--ink)}
 @media (max-width:560px){nav.main a:not(.lang):not(.nav-support){display:none}}
 h1,h2,h3{font-family:var(--f-display);line-height:1.1;letter-spacing:.005em;margin:1.4em 0 .4em}
-h1{font-size:clamp(40px,8vw,64px);margin-top:.5em}
+h1{font-size:clamp(34px,8vw,64px);margin-top:.5em;overflow-wrap:break-word;hyphens:auto}
 h2{font-size:30px}
 h3{font-size:22px}
 .hero{background:linear-gradient(180deg,var(--sky),var(--bg));padding:48px 0 32px}
