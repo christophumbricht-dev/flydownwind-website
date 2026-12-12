@@ -151,6 +151,27 @@ const points = (title, items) => `<section class="points"><h2>${title}</h2><div 
 const homeFaq = (title, items, more) => `<section class="home-faq"><h2>${title}</h2>${faq(items)}<p class="muted">${more}</p></section>`;
 const jsonLd = lang => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MobileApplication", name: "Downwind", alternateName: "Downwind – Fly / Log / Share", operatingSystem: "iOS, Android", applicationCategory: "TravelApplication", inLanguage: ["en", "de", "fr", "it", "es"], url: SITE + url(lang, ""), image: SITE + "/assets/og.png", offers: { "@type": "Offer", price: "0", priceCurrency: "CHF" }, author: { "@type": "Person", name: "Christoph Umbricht" } })}</script>`;
 
+const DEMO_TXT = {
+  en: { h: "Try it right here", p: "A working version of the app with invented pilots. Tap through it yourself or jump to the best parts.", start: "Start the demo", note: "Loads the swisstopo map. Nothing is saved.", full: "Open full screen",
+    steps: [["feed", "Feed", "Flights of your wingmen, likes and comments."], ["replay:demo-lea-f0", "Replay", "A flight across the Alps, replayed on the national map."], ["log", "Logbook", "Times, 90-day rule, streak and Pilot Form."], ["explore", "Explore", "All flights of the group, routes and airfields."], ["club", "Club", "Totals of you and your wingmen, challenges and leaderboards."]] },
+  de: { h: "Gleich hier ausprobieren", p: "Eine funktionierende Version der App mit erfundenen Piloten. Klick dich selbst durch oder spring zu den besten Teilen.", start: "Demo starten", note: "Lädt die swisstopo-Karte. Es wird nichts gespeichert.", full: "Im Vollbild öffnen",
+    steps: [["feed", "Feed", "Flüge deiner Wingmen, Likes und Kommentare."], ["replay:demo-lea-f0", "Wiedergabe", "Ein Flug über die Alpen, abgespielt auf der Landeskarte."], ["log", "Flugbuch", "Zeiten, 90-Tage-Regel, Serie und Pilot Form."], ["explore", "Entdecken", "Alle Flüge der Gruppe, Routen und Flugplätze."], ["club", "Club", "Summen von dir und deinen Wingmen, Challenges und Ranglisten."]] },
+};
+const demoSection = lang => { const d = DEMO_TXT[lang];
+  return `<section class="demo" id="demo"><div class="wrap demo-in">
+  <div class="demo-txt"><h2>${d.h}</h2><p>${d.p}</p>
+    <ol class="demo-steps">${d.steps.map(([to, h, p], i) => `<li><button type="button" data-demo-go="${to}"${i ? "" : ' aria-current="true"'}><b>${h}</b><span>${p}</span></button></li>`).join("")}</ol>
+    <p class="muted small">${d.note} <a href="/app-demo/?lang=${lang}" target="_blank" rel="noopener">${d.full}</a></p></div>
+  <div class="demo-phone"><div class="demo-screen" data-demo-screen data-src="/app-demo/?lang=${lang}">
+    <img src="/assets/screens/${lang}/demo-poster.webp" alt="" width="780" height="1600" loading="lazy">
+    <button type="button" class="btn demo-start" data-demo-start>${d.start}</button></div></div>
+  </div></section>
+<script>(function(){var box=document.querySelector("[data-demo-screen]");if(!box)return;var frame=null,queue=null;
+function start(then){if(frame){if(then)send(then);return}queue=then||null;frame=document.createElement("iframe");frame.title="Downwind demo";frame.src=box.dataset.src;frame.setAttribute("loading","eager");
+frame.onload=function(){if(queue)setTimeout(function(){send(queue);queue=null},2200)};box.innerHTML="";box.appendChild(frame)}
+function send(to){frame.contentWindow.postMessage({dw:"go",to:to},location.origin)}
+box.querySelector("[data-demo-start]").onclick=function(){start()};
+document.querySelectorAll("[data-demo-go]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-demo-go]").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true");start(b.dataset.demoGo);if(window.matchMedia("(max-width:820px)").matches)box.scrollIntoView({behavior:"smooth",block:"center"})}})})()</script>`; };
 const home = {
   en: () => ({
     title: "Downwind – the social logbook for private pilots", desc: "Record your flights, see them on the Swiss national map, keep your EASA logbook and share with your wingmen. Free for iPhone and Android.",
@@ -161,7 +182,7 @@ const home = {
       feature("en", "logbook", "Logbook", "Your flying at a glance.", "Block and flight times, landings, night and PIC in the EASA columns, export as CSV. Take-offs and landings of the last 90 days (FCL.060), your expiry dates and a reminder before they run out.") +
       feature("en", "wingmen", "Wingmen & club", "Share with the people you fly with.", "New flights are visible to the wingmen you confirm – or only to you. Club page, fly-outs and fly-ins, chat – and friendly collecting, never racing.", true) +
       `</div>` +
-      screens("en", "A look inside the app", [["feed", "Feed – flights of your wingmen"], ["flight", "Every flight on the swisstopo map"], ["logbook", "Logbook – current & valid"], ["explore", "Explore routes and classics"]]) +
+      demoSection("en") +
       `<div class="wrap">` +
       points("Made for flying in Switzerland and Europe", [
         ["Free", "No subscription to start.", "Recording, logbook, map, wingmen and clubs are free. Extras for later are marked – and free for everybody for now."],
@@ -188,7 +209,7 @@ const home = {
       feature("de", "logbook", "Flugbuch", "Dein Fliegen auf einen Blick.", "Block- und Flugzeiten, Landungen, Nacht und PIC in den EASA-Spalten, Export als CSV. Starts und Landungen der letzten 90 Tage (FCL.060), deine Ablaufdaten und eine Erinnerung, bevor etwas abläuft.") +
       feature("de", "wingmen", "Wingmen & Club", "Teilen mit denen, mit denen du fliegst.", "Neue Flüge sehen die Wingmen, die du bestätigst – oder nur du. Clubseite, Ausflüge und Fly-ins, Chat – und ein bisschen Sammeln, nie Wettrennen.", true) +
       `</div>` +
-      screens("de", "Ein Blick in die App", [["feed", "Feed – Flüge deiner Wingmen"], ["flight", "Jeder Flug auf der Landeskarte"], ["logbook", "Flugbuch – aktuell & gültig"], ["explore", "Routen und Klassiker entdecken"]]) +
+      demoSection("de") +
       `<div class="wrap">` +
       points("Gemacht fürs Fliegen in der Schweiz und in Europa", [
         ["Gratis", "Kein Abo zum Start.", "Aufzeichnung, Flugbuch, Karte, Wingmen und Clubs sind gratis. Extras für später sind markiert – und vorerst für alle gratis."],
@@ -583,7 +604,7 @@ const touHtml = x => x.sections.map(([h, ps]) => `<h2>${h}</h2>${ps.map(q => `<p
 for (const lang of ["en", "de"]) { const x = TOU[lang];
   out(path.join(lang === "de" ? "de" : "", "terms-of-use", "index.html"), layout({ lang, page: "terms-of-use", title: `Downwind – ${x.title}`, desc: x.title,
     body: `<div class="wrap prose">${x.draft ? `<p class="note"><b>${x.draft}</b></p>` : ""}<h1>${x.title}</h1><p class="muted">${x.stand}</p>${touHtml(x)}</div>` })); urls.push(SITE + url(lang, "terms-of-use")); }
-out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+out("robots.txt", `User-agent: *\nAllow: /\nDisallow: /app-demo/\nSitemap: ${SITE}/sitemap.xml\n`);
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 out("CNAME", "flydownwind.ch\n");
 out(".nojekyll", "");
