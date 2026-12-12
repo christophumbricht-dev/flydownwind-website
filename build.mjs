@@ -162,13 +162,14 @@ const demoSection = lang => { const d = DEMO_TXT[lang];
   <div class="demo-txt"><h2>${d.h}</h2><p>${d.p}</p>
     <ol class="demo-steps">${d.steps.map(([to, h, p], i) => `<li><button type="button" data-demo-go="${to}"${i ? "" : ' aria-current="true"'}><b>${h}</b><span>${p}</span></button></li>`).join("")}</ol>
     <p class="muted small">${d.note} <a href="/app-demo/?lang=${lang}" target="_blank" rel="noopener">${d.full}</a></p></div>
-  <div class="demo-phone"><div class="demo-screen" data-demo-screen data-src="/app-demo/?lang=${lang}">
-    <img src="/assets/screens/${lang}/demo-poster.webp" alt="" width="780" height="1600" loading="lazy">
-    <button type="button" class="btn demo-start" data-demo-start>${d.start}</button></div></div>
+  <div class="demo-phone"><div class="demo-screen"><div class="demo-status" aria-hidden="true"><span>9:41</span><i class="demo-island"></i><span class="demo-icons">●●● ▮</span></div>
+    <div class="demo-view" data-demo-screen data-src="/app-demo/?lang=${lang}"><img src="/assets/screens/${lang}/demo-poster.webp" alt="" width="780" height="1600" loading="lazy">
+    <button type="button" class="btn demo-start" data-demo-start>${d.start}</button></div></div></div>
   </div></section>
 <script>(function(){var box=document.querySelector("[data-demo-screen]");if(!box)return;var frame=null,queue=null;
 function start(then){if(frame){if(then)send(then);return}queue=then||null;frame=document.createElement("iframe");frame.title="Downwind demo";frame.src=box.dataset.src;frame.setAttribute("loading","eager");
-frame.onload=function(){if(queue)setTimeout(function(){send(queue);queue=null},2200)};box.innerHTML="";box.appendChild(frame)}
+frame.onload=function(){if(queue)setTimeout(function(){send(queue);queue=null},2200)};box.innerHTML="";box.appendChild(frame);fit()}
+function fit(){if(!frame)return;var k=box.clientWidth/390;frame.style.transform="scale("+k+")"}window.addEventListener("resize",fit);
 function send(to){frame.contentWindow.postMessage({dw:"go",to:to},location.origin)}
 box.querySelector("[data-demo-start]").onclick=function(){start()};
 document.querySelectorAll("[data-demo-go]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-demo-go]").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true");start(b.dataset.demoGo);if(window.matchMedia("(max-width:820px)").matches)box.scrollIntoView({behavior:"smooth",block:"center"})}})})()</script>`; };

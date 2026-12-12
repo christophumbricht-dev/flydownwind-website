@@ -160,9 +160,13 @@ dialog.signup::backdrop{background:rgb(8 30 60 / .55);backdrop-filter:blur(3px)}
 .demo-steps button[aria-current]{border-color:var(--accent2);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 30%,transparent)}
 .demo-steps button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .demo-phone{border:10px solid #12243D;border-radius:48px;background:#12243D;box-shadow:0 30px 60px rgb(18 36 61 / .25);width:380px;justify-self:center}
-.demo-screen{position:relative;border-radius:38px;overflow:hidden;aspect-ratio:390/800;background:#fff}
-.demo-screen img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.9)}
-.demo-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.demo-screen{position:relative;border-radius:38px;overflow:hidden;aspect-ratio:390/844;background:#fff;display:flex;flex-direction:column;container-type:inline-size}
+.demo-status{flex:0 0 auto;height:calc(44 / 390 * 100cqw);display:flex;align-items:center;justify-content:space-between;padding:0 8%;font:600 calc(15 / 390 * 100cqw)/1 var(--f-body);color:#12243D;background:#fff;position:relative}
+.demo-island{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:31%;height:56%;background:#12243D;border-radius:999px}
+.demo-icons{letter-spacing:.1em;font-size:calc(9 / 390 * 100cqw)}
+.demo-view{position:relative;flex:1 1 auto;overflow:hidden}
+.demo-view img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.9)}
+.demo-view iframe{position:absolute;left:0;top:0;width:390px;height:800px;border:0;transform-origin:0 0}
 .demo-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgb(18 36 61 / .3);font-size:18px;padding:14px 24px}
 .small{font-size:14px}
 @media (max-width:820px){.demo-in{grid-template-columns:1fr}.demo-phone{width:min(380px,100%)}.demo-steps{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.demo-steps button span{display:none}}
