@@ -70,7 +70,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const url = (lang, p) => (lang === "de" ? "/de" : "") + (p ? `/${p}/` : "/");
 
 function layout({ lang, page, title, desc, body, noindex }) {
-  const t = T[lang], other = lang === "en" ? "de" : "en", rel = page === "404" ? "" : page;
+  const t = T[lang], other = lang === "en" ? "de" : "en", rel = page === "404" || page === "home" ? "" : page;
   const canon = SITE + url(lang, rel);
   const nav = ["", "beta", "support", "privacy"].map(p => `<a href="${url(lang, p)}"${p === page || (p === "" && page === "home") ? ' aria-current="page"' : ""}>${t.nav[p || "home"]}</a>`).join("");
   return `<!doctype html>
