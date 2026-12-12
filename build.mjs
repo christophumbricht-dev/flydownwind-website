@@ -8,6 +8,9 @@ const SITE = "https://flydownwind.ch";
 const UPDATED = { en: "11 December 2026", de: "11. Dezember 2026" };
 const POLICY_VERSION = { en: "1.0", de: "1.0" };   // version 1: released 11 Dec 2026 for the public launch (private operator)
 const MAIL = { hello: "hello@flydownwind.ch" };
+// Store links (TODO at launch: swap the text buttons for the official Apple/Google badges from their marketing pages): as soon as a link is filled in, the home page shows the store button instead of the beta sign-up (and hides the beta terms in the footer once both are set)
+const STORE = { ios: "", android: "" };
+const LIVE = !!(STORE.ios || STORE.android);
 // beta sign-up form → Supabase function beta_signup() (public anon key, like in the app; the table is readable by admins only)
 const SB = { url: "https://zjtezzimjqtcvvjkldlk.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqdGV6emltanF0Y3Z2amtsZGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExMzM2MzQsImV4cCI6MjEwNjcwOTYzNH0.Uw-d5YKEWScnpUp25WQw7mfTMgFzOf6Vy9-ogvbQa2k" };
 const SIGNUP = {
@@ -72,7 +75,7 @@ const url = (lang, p) => (lang === "de" ? "/de" : "") + (p ? `/${p}/` : "/");
 function layout({ lang, page, title, desc, body, noindex }) {
   const t = T[lang], other = lang === "en" ? "de" : "en", rel = page === "404" ? "" : page;
   const canon = SITE + url(lang, rel);
-  const nav = ["", "beta", "support", "privacy"].map(p => `<a href="${url(lang, p)}"${p === page || (p === "" && page === "home") ? ' aria-current="page"' : ""}>${t.nav[p || "home"]}</a>`).join("");
+  const nav = ["", LIVE ? null : "beta", "support", "privacy"].filter(p => p !== null).map(p => `<a class="nav-${p || "home"}" href="${url(lang, p)}"${p === page || (p === "" && page === "home") ? ' aria-current="page"' : ""}>${t.nav[p || "home"]}</a>`).join("");
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -107,7 +110,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <main id="main">
 ${body}
 </main>
-<footer class="foot"><div class="wrap"><b>${t.foot.nav}</b><a href="${url(lang, "privacy")}">${t.foot.privacy}</a><a href="${url(lang, "terms-of-use")}">${t.foot.tou}</a><a href="${url(lang, "terms")}">${t.foot.terms}</a><a href="${url(lang, "support")}">${t.foot.support}</a><a href="${url(lang, "imprint")}">${t.foot.imprint}</a><span>© 2026 Downwind · ${t.foot.made}</span></div></footer>
+<footer class="foot"><div class="wrap"><b>${t.foot.nav}</b><a href="${url(lang, "privacy")}">${t.foot.privacy}</a><a href="${url(lang, "terms-of-use")}">${t.foot.tou}</a>${LIVE ? "" : `<a href="${url(lang, "terms")}">${t.foot.terms}</a>`}<a href="${url(lang, "support")}">${t.foot.support}</a><a href="${url(lang, "imprint")}">${t.foot.imprint}</a><span>© 2026 Downwind · ${t.foot.made}</span></div></footer>
 ${signupDialog(lang)}
 </body>
 </html>
@@ -125,8 +128,8 @@ const hero = (lang, t) => `<section class="hero-photo">
     <div class="hero-brand"><img src="/assets/icon.svg" alt="" width="56" height="56"><span>Fly / Log / Share</span></div>
     <h1>${t.h1}</h1>
     <p class="lead">${t.lead}</p>
-    <div class="row"><a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20beta" data-signup>${t.cta}</a><a class="btn glass" href="${lang === "de" ? "/de/beta/" : "/beta/"}">${t.how}</a></div>
-    <span class="badge glass">${t.soon}</span>
+    <div class="row">${LIVE ? storeBtns(lang) : `<a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20beta" data-signup>${t.cta}</a><a class="btn glass" href="${lang === "de" ? "/de/beta/" : "/beta/"}">${t.how}</a>`}</div>
+    <span class="badge glass">${LIVE ? t.free : t.soon}</span>
   </div>${credit(lang)}</section>`;
 const feature = (lang, img, kicker, title, text, flip) => `<section class="feature${flip ? " flip" : ""}">
   <figure><img src="/assets/photos/${img}.webp" alt="" width="960" height="720" loading="lazy">${credit(lang)}</figure>
@@ -137,35 +140,73 @@ const band = (lang, text) => `<section class="band"><img src="/assets/photos/ban
 const screens = (lang, title, items) => `<section class="screens"><div class="wrap"><h2>${title}</h2></div>
   <div class="screens-row">${items.map(([f, cap]) => `<figure class="phone"><img src="/assets/screens/${lang}/${f}.webp" alt="${cap}" width="540" height="1171" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join("")}</div></section>`;
 
+const faq = (items) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n");
+const storeBtns = lang => {
+  const de = lang === "de", b = [];
+  if (STORE.ios) b.push(`<a class="btn store" href="${STORE.ios}" rel="noopener"><span class="store-k">${de ? "Laden im" : "Get it on the"}</span>App Store</a>`);
+  if (STORE.android) b.push(`<a class="btn store" href="${STORE.android}" rel="noopener"><span class="store-k">${de ? "Jetzt bei" : "Get it on"}</span>Google Play</a>`);
+  return b.join("");
+};
+const points = (title, items) => `<section class="points"><h2>${title}</h2><div class="points-grid">${items.map(([k, h, p]) => `<div class="point"><div class="kicker">${k}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div></section>`;
+const homeFaq = (title, items, more) => `<section class="home-faq"><h2>${title}</h2>${faq(items)}<p class="muted">${more}</p></section>`;
+const jsonLd = lang => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MobileApplication", name: "Downwind", alternateName: "Downwind – Fly / Log / Share", operatingSystem: "iOS, Android", applicationCategory: "TravelApplication", inLanguage: ["en", "de", "fr", "it", "es"], url: SITE + url(lang, ""), image: SITE + "/assets/og.png", offers: { "@type": "Offer", price: "0", priceCurrency: "CHF" }, author: { "@type": "Person", name: "Christoph Umbricht" } })}</script>`;
+
 const home = {
   en: () => ({
-    title: "Downwind – Fly / Log / Share", desc: "The social logbook for private pilots: automatic flight recording, your flights on the Swiss national map, logbook and wingmen.",
-    body: hero("en", { h1: "Your flights.<br>Your logbook.<br>Your wingmen.", lead: "The social logbook for private pilots. Your phone records the flight – Downwind turns it into a logbook entry and a flight you can share with your wingmen.", cta: "Join the beta", how: "How the beta works", soon: "Coming to the App Store in January 2027" }) +
+    title: "Downwind – the social logbook for private pilots", desc: "Record your flights, see them on the Swiss national map, keep your EASA logbook and share with your wingmen. Free for iPhone and Android.",
+    body: jsonLd("en") + hero("en", { h1: "Your flights.<br>Your logbook.<br>Your wingmen.", lead: "The social logbook for private pilots. Your phone records the flight – Downwind turns it into a logbook entry and a flight you can share with your wingmen.", cta: "Join the beta", how: "How the beta works", soon: "Free · iPhone from 1 January 2027 · Android in January", free: "Free for iPhone and Android" }) +
       `<div class="wrap features">` +
-      feature("en", "record", "Auto-record", "Just fly.", "Downwind notices take-off and landing near an airfield and records block times and the track – even with the phone in your pocket. After landing you review and share.") +
-      feature("en", "map", "Swiss national map", "Every flight on the map.", "Your tracks on the swisstopo map, in 2D or 3D, with a replay, a short video to share – and GAFOR routes and classics to collect.", true) +
-      feature("en", "logbook", "Logbook", "Your flying at a glance.", "Times, landings, night and PIC as CSV and printable PDF. Take-offs and landings of the last 90 days, your expiry dates and reminders before they run out.") +
-      feature("en", "wingmen", "Wingmen & club", "Share with the people you fly with.", "Flights are visible only to wingmen you confirm. Club page, fly-outs and fly-ins, chat – and friendly collecting, never racing.", true) +
+      feature("en", "record", "Recording", "Just fly.", "On the iPhone, Downwind notices take-off and landing near an airfield and records block times and the track – even with the phone in your pocket. On Android you start the recording with one tap. Or import the track from your EFB app. After landing you review and share.") +
+      feature("en", "map", "Swiss national map", "Every flight on the map.", "Your tracks on the swisstopo map with altitude colours and a replay, a photo with your route and a short video to share – and GAFOR routes and classics to collect.", true) +
+      feature("en", "logbook", "Logbook", "Your flying at a glance.", "Block and flight times, landings, night and PIC in the EASA columns, export as CSV. Take-offs and landings of the last 90 days (FCL.060), your expiry dates and a reminder before they run out.") +
+      feature("en", "wingmen", "Wingmen & club", "Share with the people you fly with.", "New flights are visible to the wingmen you confirm – or only to you. Club page, fly-outs and fly-ins, chat – and friendly collecting, never racing.", true) +
       `</div>` +
       screens("en", "A look inside the app", [["feed", "Feed – flights of your wingmen"], ["flight", "Every flight on the swisstopo map"], ["logbook", "Logbook – current & valid"], ["explore", "Explore routes and classics"]]) +
+      `<div class="wrap">` +
+      points("Made for flying in Switzerland and Europe", [
+        ["Free", "No subscription to start.", "Recording, logbook, map, wingmen and clubs are free. Extras for later are marked – and free for everybody for now."],
+        ["Swiss & EASA", "Built around your rules.", "swisstopo national map, Swiss airfields, EASA logbook columns and the 90-day rule. In English, German, French, Italian and Spanish."],
+        ["Privacy", "Your flights, your choice.", "No ads and no selling of data. You decide who sees each flight, and you can hide the start and end of your tracks."],
+      ]) +
+      homeFaq("Questions", [
+        ["Which phones does Downwind run on?", "iPhone (App Store, from 1 January 2027) and Android (Google Play, in January 2027). Automatic recording is on the iPhone; on Android you start the recording with one tap."],
+        ["Does Downwind replace my official logbook?", "Downwind keeps your flights in the EASA logbook columns and exports them. Whether a digital logbook counts as your official one depends on your authority – keep your paper or official logbook as required."],
+        ["Who sees my flights?", "New flights are visible to the wingmen you confirm. You can set each flight to «only me», hide the start and end of the track and delete your account at any time in the app."],
+        ["Can I use Downwind to navigate?", "No. Downwind is not for navigation. Plan and fly with official charts, AIP, VAC and NOTAM."],
+      ], `More in the <a href="/support/">help section</a> or at <a href="mailto:${MAIL.hello}">${MAIL.hello}</a>.`) +
+      `</div>` +
       band("en", "Downwind is not for navigation. Plan and fly with official charts, AIP, VAC and NOTAM.") +
-      `<div class="wrap"><section class="cta-card"><h2>Fly with us in the beta</h2><p><a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20beta" data-signup>Join the beta</a></p><p>Want to try Downwind before the launch? Sign up above, write to <a href="mailto:${MAIL.hello}?subject=Downwind%20beta">${MAIL.hello}</a> or read <a href="/beta/">how the TestFlight beta works</a>.</p></section></div>`,
+      (LIVE ? `<div class="wrap"><section class="cta-card"><h2>Ready for your next flight?</h2><p class="row">${storeBtns("en")}</p></section></div>`
+        : `<div class="wrap"><section class="cta-card"><h2>Fly with us in the beta</h2><p><a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20beta" data-signup>Join the beta</a></p><p>Want to try Downwind before the launch? Sign up above, write to <a href="mailto:${MAIL.hello}?subject=Downwind%20beta">${MAIL.hello}</a> or read <a href="/beta/">how the TestFlight beta works</a>.</p></section></div>`),
   }),
   de: () => ({
-    title: "Downwind – Fly / Log / Share", desc: "Das soziale Flugbuch für Privatpilotinnen und -piloten: automatische Aufzeichnung, Flüge auf der Landeskarte, Flugbuch und Wingmen.",
-    body: hero("de", { h1: "Deine Flüge.<br>Dein Flugbuch.<br>Deine Wingmen.", lead: "Das soziale Flugbuch für Privatpilotinnen und -piloten. Dein Handy zeichnet den Flug auf – Downwind macht daraus einen Flugbucheintrag und einen Flug, den du mit deinen Wingmen teilst.", cta: "Bei der Beta mitmachen", how: "So funktioniert die Beta", soon: "Ab Januar 2027 im App Store" }) +
+    title: "Downwind – das soziale Flugbuch für Privatpiloten", desc: "Flüge aufzeichnen, auf der Landeskarte sehen, EASA-Flugbuch führen und mit deinen Wingmen teilen. Gratis für iPhone und Android.",
+    body: jsonLd("de") + hero("de", { h1: "Deine Flüge.<br>Dein Flugbuch.<br>Deine Wingmen.", lead: "Das soziale Flugbuch für Privatpilotinnen und&nbsp;&#8209;piloten. Dein Handy zeichnet den Flug auf – Downwind macht daraus einen Flugbucheintrag und einen Flug, den du mit deinen Wingmen teilst.", cta: "Bei der Beta mitmachen", how: "So funktioniert die Beta", soon: "Gratis · iPhone ab 1. Januar 2027 · Android im Januar", free: "Gratis für iPhone und Android" }) +
       `<div class="wrap features">` +
-      feature("de", "record", "Automatische Aufzeichnung", "Einfach fliegen.", "Downwind erkennt Start und Landung bei einem Flugplatz und zeichnet Blockzeiten und Track auf – auch mit dem Handy in der Tasche. Nach der Landung prüfen und teilen.") +
-      feature("de", "map", "Landeskarte", "Jeder Flug auf der Karte.", "Deine Tracks auf der swisstopo-Karte, in 2D oder 3D, mit Wiedergabe, kurzem Video zum Teilen – und GAFOR-Routen und Klassikern zum Sammeln.", true) +
-      feature("de", "logbook", "Flugbuch", "Dein Fliegen auf einen Blick.", "Zeiten, Landungen, Nacht und PIC als CSV und druckbares PDF. Starts und Landungen der letzten 90 Tage, deine Ablaufdaten und Erinnerungen, bevor etwas abläuft.") +
-      feature("de", "wingmen", "Wingmen & Club", "Teilen mit denen, mit denen du fliegst.", "Flüge sehen nur Wingmen, die du bestätigst. Clubseite, Ausflüge und Fly-ins, Chat – und ein bisschen Sammeln, nie Wettrennen.", true) +
+      feature("de", "record", "Aufzeichnung", "Einfach fliegen.", "Auf dem iPhone erkennt Downwind Start und Landung bei einem Flugplatz und zeichnet Blockzeiten und Track auf – auch mit dem Handy in der Tasche. Auf Android startest du die Aufzeichnung mit einem Tipp. Oder du importierst den Track aus deiner EFB-App. Nach der Landung prüfen und teilen.") +
+      feature("de", "map", "Landeskarte", "Jeder Flug auf der Karte.", "Deine Tracks auf der swisstopo-Karte mit Höhenfarben und Wiedergabe, ein Foto mit deiner Route und ein kurzes Video zum Teilen – und GAFOR-Routen und Klassiker zum Sammeln.", true) +
+      feature("de", "logbook", "Flugbuch", "Dein Fliegen auf einen Blick.", "Block- und Flugzeiten, Landungen, Nacht und PIC in den EASA-Spalten, Export als CSV. Starts und Landungen der letzten 90 Tage (FCL.060), deine Ablaufdaten und eine Erinnerung, bevor etwas abläuft.") +
+      feature("de", "wingmen", "Wingmen & Club", "Teilen mit denen, mit denen du fliegst.", "Neue Flüge sehen die Wingmen, die du bestätigst – oder nur du. Clubseite, Ausflüge und Fly-ins, Chat – und ein bisschen Sammeln, nie Wettrennen.", true) +
       `</div>` +
       screens("de", "Ein Blick in die App", [["feed", "Feed – Flüge deiner Wingmen"], ["flight", "Jeder Flug auf der Landeskarte"], ["logbook", "Flugbuch – aktuell & gültig"], ["explore", "Routen und Klassiker entdecken"]]) +
+      `<div class="wrap">` +
+      points("Gemacht fürs Fliegen in der Schweiz und in Europa", [
+        ["Gratis", "Kein Abo zum Start.", "Aufzeichnung, Flugbuch, Karte, Wingmen und Clubs sind gratis. Extras für später sind markiert – und vorerst für alle gratis."],
+        ["Schweiz & EASA", "Gebaut nach deinen Regeln.", "swisstopo-Landeskarte, Schweizer Flugplätze, EASA-Flugbuchspalten und die 90-Tage-Regel. Auf Deutsch, Englisch, Französisch, Italienisch und Spanisch."],
+        ["Datenschutz", "Deine Flüge, deine Wahl.", "Keine Werbung, kein Verkauf von Daten. Du bestimmst, wer welchen Flug sieht, und kannst Start und Ende deiner Tracks ausblenden."],
+      ]) +
+      homeFaq("Fragen", [
+        ["Auf welchen Handys läuft Downwind?", "iPhone (App Store, ab 1. Januar 2027) und Android (Google Play, im Januar 2027). Die automatische Aufzeichnung gibt es auf dem iPhone; auf Android startest du die Aufzeichnung mit einem Tipp."],
+        ["Ersetzt Downwind mein offizielles Flugbuch?", "Downwind führt deine Flüge in den EASA-Flugbuchspalten und exportiert sie. Ob ein digitales Flugbuch als offizielles gilt, entscheidet deine Behörde – führe dein Papier- oder offizielles Flugbuch wie vorgeschrieben weiter."],
+        ["Wer sieht meine Flüge?", "Neue Flüge sehen die Wingmen, die du bestätigst. Du kannst jeden Flug auf «nur ich» stellen, Start und Ende des Tracks ausblenden und dein Konto jederzeit in der App löschen."],
+        ["Kann ich mit Downwind navigieren?", "Nein. Downwind ist nicht zur Navigation bestimmt. Plane und fliege mit offiziellen Karten, AIP, VAC und NOTAM."],
+      ], `Mehr in der <a href="/de/support/">Hilfe</a> oder an <a href="mailto:${MAIL.hello}">${MAIL.hello}</a>.`) +
+      `</div>` +
       band("de", "Downwind ist nicht zur Navigation bestimmt. Plane und fliege mit offiziellen Karten, AIP, VAC und NOTAM.") +
-      `<div class="wrap"><section class="cta-card"><h2>Flieg mit in der Beta</h2><p><a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20Beta" data-signup>Bei der Beta mitmachen</a></p><p>Möchtest du Downwind vor dem Start ausprobieren? Melde dich oben an, schreib an <a href="mailto:${MAIL.hello}?subject=Downwind%20Beta">${MAIL.hello}</a> oder lies, <a href="/de/beta/">wie die TestFlight-Beta funktioniert</a>.</p></section></div>`,
+      (LIVE ? `<div class="wrap"><section class="cta-card"><h2>Bereit für deinen nächsten Flug?</h2><p class="row">${storeBtns("de")}</p></section></div>`
+        : `<div class="wrap"><section class="cta-card"><h2>Flieg mit in der Beta</h2><p><a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20Beta" data-signup>Bei der Beta mitmachen</a></p><p>Möchtest du Downwind vor dem Start ausprobieren? Melde dich oben an, schreib an <a href="mailto:${MAIL.hello}?subject=Downwind%20Beta">${MAIL.hello}</a> oder lies, <a href="/de/beta/">wie die TestFlight-Beta funktioniert</a>.</p></section></div>`),
   }),
 };
-
 const beta = {
   en: () => ({
     title: "Downwind beta – TestFlight", desc: "How to join the Downwind beta on your iPhone with Apple TestFlight.",
@@ -205,7 +246,6 @@ const beta = {
   }),
 };
 
-const faq = (items) => items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n");
 const support = {
   en: () => ({
     title: "Downwind – Support", desc: "Questions and answers about Downwind: import, auto-record, the last 90 days, deleting your account, reporting content.",
