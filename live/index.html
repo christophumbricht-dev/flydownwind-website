@@ -9,8 +9,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Downwind · Live</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<script src="vendor/maplibre-gl.js"></script>
 <style>
 :root{--ink:#12243D;--muted:#5E7390;--line:#E1E9F2;--soft:#EEF5FC;--accent:#1673BD;--warn:#8A5A00}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
@@ -33,7 +33,7 @@ header b{font-size:17px}header small{color:var(--muted)}
   <div class="big" id="status">…</div>
   <div class="vals" id="vals"></div>
   <div class="note" id="note"></div>
-  <div class="muted">© swisstopo · Downwind is not for navigation.</div>
+  <div class="muted">© swisstopo · Downwind is not for navigation. · <a href="https://flydownwind.ch/privacy/">Privacy</a> · <a href="https://flydownwind.ch/imprint/">Imprint</a> · <a href="https://flydownwind.ch/get/">Get Downwind</a></div>
 </div>
 <script>
 const L={
@@ -45,7 +45,8 @@ const L={
 const lang=(navigator.language||"en").slice(0,2),T=L[lang]||L.en,f=(s,p)=>s.replace(/\{(\w+)\}/g,(m,k)=>p[k]??"");
 document.getElementById("note").textContent=T.note;
 const h=new URLSearchParams(location.hash.slice(1)),token=h.get("t")||"",ref=h.get("s")||"";
-const api=h.get("api")||(ref?`https://${ref}.supabase.co/functions/v1/live`:"");
+// only a Supabase project ref is accepted (no custom API address from the link: a forged link must not send data elsewhere)
+const api=/^[a-z0-9]{20}$/.test(ref)?`https://${ref}.supabase.co/functions/v1/live`:"";
 const $=id=>document.getElementById(id);
 const hm=ms=>new Date(ms).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 let map,fitted=false,marker;

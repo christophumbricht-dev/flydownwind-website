@@ -36,8 +36,9 @@ form.note button:disabled{opacity:.6}.small{font-size:12.5px;color:var(--muted)}
 <div class="card" id="card"><div class="ended">Loading …</div></div>
 <script>
 const h=new URLSearchParams(location.hash.slice(1)),token=h.get("t")||"",ref=h.get("s")||"";
-const api=h.get("api")||(ref?`https://${ref}.supabase.co/functions/v1/souvenir`:"");
-const APP_URL="https://apps.apple.com/app/downwind";   // set when the app is in the App Store
+// only a Supabase project ref is accepted (no custom API address from the link: a forged link must not send data elsewhere)
+const api=/^[a-z0-9]{20}$/.test(ref)?`https://${ref}.supabase.co/functions/v1/souvenir`:"";
+const APP_URL="https://flydownwind.ch/get/";   // sends iPhone / Android to the right store (website /get/)
 const lang=(navigator.language||"en").slice(0,2);
 const L={en:{notes:"Notes from passengers",write:"Write a note to the pilot",ph:"e.g. My first Alpine flight – thank you!",send:"Send",sent:"Thank you! Your note was sent to the pilot.",many:"Too many notes – please try again later.",err:"The note could not be sent. Please try again.",who:"Only the pilot sees your note. The pilot may show it on the flight or on this card with your first name.",passenger:"Passenger",aircraft:"Aircraft",time:"Flight time",alt:"Max. altitude",ended:"This souvenir link is no longer available.",made:"Made with Downwind",nav:"Souvenir – not a travel document. Downwind is not for navigation."},
  de:{notes:"Notizen von Passagieren",write:"Schreib dem Piloten eine Notiz",ph:"z. B. Mein erster Alpenflug – danke!",send:"Senden",sent:"Danke! Deine Notiz ist beim Piloten angekommen.",many:"Zu viele Notizen – bitte später nochmals versuchen.",err:"Die Notiz konnte nicht gesendet werden. Bitte nochmals versuchen.",who:"Nur der Pilot sieht deine Notiz. Er kann sie mit deinem Vornamen beim Flug oder auf dieser Karte zeigen.",passenger:"Passagier",aircraft:"Flugzeug",time:"Flugzeit",alt:"Max. Höhe",ended:"Dieser Erinnerungs-Link ist nicht mehr verfügbar.",made:"Erstellt mit Downwind",nav:"Erinnerung – kein Reisedokument. Downwind ist nicht zur Navigation bestimmt."},
@@ -69,7 +70,7 @@ function track(pts){
       ${(d.notes||[]).length?`<div><div class="lbl">${esc(T.notes)}</div><div class="notes">${d.notes.map(n=>`<blockquote>${esc(n.text)}<cite>– ${esc(n.name)}</cite></blockquote>`).join("")}</div></div>`:""}
       <form class="note" id="noteForm"><label class="lbl" for="noteText">${esc(T.write)}</label><textarea id="noteText" maxlength="500" required placeholder="${esc(T.ph)}"></textarea>
         <button type="submit">${esc(T.send)}</button><span class="small">${esc(T.who)}</span><span class="msg" id="noteMsg" role="status"></span></form></div>
-    <div class="foot"><a href="${APP_URL}" rel="noopener">${esc(T.made)}</a><br>${esc(T.nav)}</div>`;
+    <div class="foot"><a href="${APP_URL}" rel="noopener">${esc(T.made)}</a><br>${esc(T.nav)}<br><a href="https://flydownwind.ch/privacy/">Privacy</a> · <a href="https://flydownwind.ch/imprint/">Imprint</a></div>`;
   // personal note to the pilot (private until the pilot shows it; no ratings)
   document.getElementById("noteForm").addEventListener("submit",async ev=>{
     ev.preventDefault();const ta=document.getElementById("noteText"),msg=document.getElementById("noteMsg"),btn=ev.target.querySelector("button"),text=ta.value.trim();

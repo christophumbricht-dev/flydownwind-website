@@ -11,6 +11,7 @@ const MAIL = { hello: "hello@flydownwind.ch" };
 // Store links (TODO at launch: swap the text buttons for the official Apple/Google badges from their marketing pages): as soon as a link is filled in, the home page shows the store button instead of the beta sign-up (and hides the beta terms in the footer once both are set)
 const STORE = { ios: "", android: "" };
 const LIVE = !!(STORE.ios || STORE.android);
+const BETA_OPEN = !(STORE.ios && STORE.android);   // the beta / Android-test sign-up stays until both stores are live
 // app demo on the home page: on once the real, anonymised flights are in app-demo/ (until then the screenshots are shown)
 const DEMO_ON = true;
 // beta sign-up form → Supabase function beta_signup() (public anon key, like in the app; the table is readable by admins only)
@@ -79,7 +80,7 @@ const url = (lang, p) => (lang === "de" ? "/de" : "") + (p ? `/${p}/` : "/");
 function layout({ lang, page, title, desc, body, noindex }) {
   const t = T[lang], other = lang === "en" ? "de" : "en", rel = page === "404" || page === "home" ? "" : page;
   const canon = SITE + url(lang, rel);
-  const nav = ["", LIVE ? null : "beta", "support", "privacy"].filter(p => p !== null).map(p => `<a class="nav-${p || "home"}" href="${url(lang, p)}"${p === page || (p === "" && page === "home") ? ' aria-current="page"' : ""}>${t.nav[p || "home"]}</a>`).join("");
+  const nav = ["", BETA_OPEN ? "beta" : null, "support", "privacy"].filter(p => p !== null).map(p => `<a class="nav-${p || "home"}" href="${url(lang, p)}"${p === page || (p === "" && page === "home") ? ' aria-current="page"' : ""}>${t.nav[p || "home"]}</a>`).join("");
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -114,7 +115,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <main id="main">
 ${body}
 </main>
-<footer class="foot"><div class="wrap"><b>${t.foot.nav}</b><a href="${url(lang, "privacy")}">${t.foot.privacy}</a><a href="${url(lang, "terms-of-use")}">${t.foot.tou}</a>${LIVE ? "" : `<a href="${url(lang, "terms")}">${t.foot.terms}</a>`}<a href="${url(lang, "support")}">${t.foot.support}</a><a href="${url(lang, "imprint")}">${t.foot.imprint}</a><span>© 2026 Downwind · ${t.foot.made}</span></div></footer>
+<footer class="foot"><div class="wrap"><b>${t.foot.nav}</b><a href="${url(lang, "privacy")}">${t.foot.privacy}</a><a href="${url(lang, "terms-of-use")}">${t.foot.tou}</a>${BETA_OPEN ? `<a href="${url(lang, "terms")}">${t.foot.terms}</a>` : ""}<a href="${url(lang, "support")}">${t.foot.support}</a><a href="${url(lang, "imprint")}">${t.foot.imprint}</a><span>© 2026 Downwind · ${t.foot.made}</span></div></footer>
 ${signupDialog(lang)}
 </body>
 </html>
@@ -132,7 +133,7 @@ const hero = (lang, t) => `<section class="hero-photo">
     <div class="hero-brand"><img src="/assets/icon.svg" alt="" width="56" height="56"><span>Fly / Log / Share</span></div>
     <h1>${t.h1}</h1>
     <p class="lead">${t.lead}</p>
-    <div class="row">${LIVE ? storeBtns(lang) : `<a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20beta" data-signup>${t.cta}</a><a class="btn glass" href="${lang === "de" ? "/de/beta/" : "/beta/"}">${t.how}</a>`}</div>
+    <div class="row">${LIVE ? storeBtns(lang) + (STORE.android ? "" : `<a class="btn glass" href="mailto:${MAIL.hello}?subject=Downwind%20Android" data-signup>${lang === "de" ? "Android: beim Test mitmachen" : "Android: join the test"}</a>`) : `<a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20beta" data-signup>${t.cta}</a><a class="btn glass" href="${lang === "de" ? "/de/beta/" : "/beta/"}">${t.how}</a>`}</div>
     <span class="badge glass">${LIVE ? t.free : t.soon}</span>
   </div>${credit(lang)}</section>`;
 const feature = (lang, img, kicker, title, text, flip) => `<section class="feature${flip ? " flip" : ""}">
@@ -586,6 +587,15 @@ for (const lang of ["en", "de"]) for (const [name, p] of Object.entries(PAGES)) 
   urls.push(SITE + url(lang, slug));
 }
 out("404.html", layout({ lang: "en", page: "404", noindex: true, ...notFound.en() }));
+// /get/: one link for shares, posters, souvenir and live pages – sends iPhone / Android to the right store once STORE has the links
+out("get/index.html", layout({ lang: "en", page: "get", noindex: true, title: "Get Downwind", desc: "Downwind for iPhone and Android.",
+  body: `<div class="wrap prose"><h1>Get Downwind</h1>
+<p>The social logbook for private pilots – free for iPhone and Android.</p>
+<p class="row">${STORE.ios ? `<a class="btn store" href="${STORE.ios}" rel="noopener"><span class="store-k">Get it on the</span>App Store</a>` : ""}${STORE.android ? `<a class="btn store" href="${STORE.android}" rel="noopener"><span class="store-k">Get it on</span>Google Play</a>` : ""}</p>
+${LIVE ? "" : `<p><b>Coming to the App Store on 1 January 2027, Android in January.</b> Until then: <a href="/" data-signup>join the beta</a> (iPhone or the Android test) or look at the <a href="/#demo">app demo</a>.</p>`}
+<p class="muted">Deutsch: <a href="/de/">flydownwind.ch/de</a>. Downwind is not for navigation.</p></div>
+<script>(function(){var ua=navigator.userAgent,ios=${JSON.stringify(STORE.ios)},and=${JSON.stringify(STORE.android)};if(/iPhone|iPad|iPod/.test(ua)&&ios)location.replace(ios);else if(/Android/.test(ua)&&and)location.replace(and);})()</script>` }));
+
 // sample file for Apple's app review (task apple-demokonto): English only, not in the sitemap
 out("demo/index.html", layout({ lang: "en", page: "demo", noindex: true, title: "Downwind – Sample track",
   desc: "A sample GPX file to try the track import of Downwind.",
