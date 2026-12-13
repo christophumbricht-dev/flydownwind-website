@@ -30,9 +30,9 @@
 <header class="top"><div class="wrap"><a class="brand" href="/de/"><img src="/assets/icon.svg" alt="" width="30" height="30">Downwind</a>
 <nav class="main" aria-label="Main"><a class="nav-home" href="/de/">Start</a><a class="nav-beta" href="/de/beta/">Beta</a><a class="nav-support" href="/de/support/">Hilfe</a><a class="nav-privacy" href="/de/privacy/" aria-current="page">Datenschutz</a><a class="lang" href="/privacy/" hreflang="en" lang="en">English</a></nav></div></header>
 <main id="main">
-<div class="wrap prose"><!-- ENTWURF von Claude, keine Rechtsberatung. Vor dem Veröffentlichen rechtlich prüfen lassen (revDSG/DSGVO). -->
+<div class="wrap prose">
 <h1>Datenschutzerklärung</h1>
-<p class="muted">Stand: 11. Oktober 2026 · Version 0.9 (Entwurf)</p>
+<p class="muted">Stand: 13. Dezember 2026 · Version 1.0</p>
 <p>Diese Erklärung zeigt, welche Personendaten die App Downwind und diese Website bearbeiten, wozu, und welche Rechte du hast. Sie richtet sich nach dem Schweizer Datenschutzgesetz (revDSG/nDSG) und für Nutzerinnen und Nutzer in der EU/im EWR nach der Datenschutz-Grundverordnung (DSGVO).</p>
 
 <h2>1. Verantwortlich</h2>
@@ -72,11 +72,12 @@
 <li>Nach der Landung bleibt ein aufgezeichneter Flug ein <b>privater Entwurf</b> auf deinem Handy, bis du ihn prüfst und teilst. Du kannst die automatische Aufzeichnung jederzeit ausschalten oder pausieren.</li>
 <li><b>Bewegung &amp; Fitness</b> (iPhone, nur mit automatischer Aufzeichnung): Um Auto- und Zugfahrten von Flügen zu unterscheiden, fragt Downwind iOS, ob das Handy während einer Aufzeichnung in einem Fahrzeug war. Das wird nur auf deinem Handy geprüft; nichts über deine Bewegung wird an uns gesendet. Eine Aufzeichnung, die eine Fahrt war, wird nicht behalten.</li>
 <li>Um zu prüfen, ob eine Aufzeichnung wirklich ein Flug war, lädt die App zudem Geländehöhen (AWS Open Data) für das Gebiet der Aufzeichnung.</li>
+<li><b>Android:</b> Downwind zeichnet erst auf, wenn du «Aufzeichnung starten» tippst, und hört auf, wenn du «Stopp» tippst; währenddessen ist immer eine Mitteilung sichtbar. Eine automatische Aufzeichnung gibt es auf Android noch nicht, und sonst verwendet Downwind deinen Standort nicht im Hintergrund.</li>
 </ul>
 
 <h2>5. Wer was sieht</h2>
 <ul>
-<li>Flüge, Tracks, Fotos und Statistiken sehen <b>bestätigte Wingmen</b> (beide haben zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug.</li>
+<li>Flüge, Tracks, Fotos und Statistiken sehen <b>bestätigte Wingmen</b> (beide haben zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug. Neue Flüge sehen deine Wingmen, ausser du wählst etwas anderes.</li>
 <li>Piloten, die nicht deine Wingmen sind, sehen deinen Namen und dein Profilbild, damit sie dir eine Anfrage schicken können. Erreichte Abzeichen und gesammelte Routen (nicht die Flüge dahinter) können angemeldete Piloten sehen.</li>
 <li>Flugplatz-Bewertungen, -Fotos und Einträge im Flugzeugverzeichnis sehen alle angemeldeten Piloten, mit deinem Namen. Clubmitglieder sehen die Inhalte des Clubs; Ausflüge sind so sichtbar, wie du es wählst (Club, Wingmen oder öffentlich).</li>
 <li>Einen Live-Link oder Erinnerungs-Link kann öffnen, wer den Link hat – bis er endet oder du ihn widerrufst.</li>
@@ -92,20 +93,26 @@
 <ul>
 <li><b>Supabase</b> (Datenbank, Anmeldung, Dateispeicher, Serverfunktionen) – Server in der <b>EU (Frankfurt, Deutschland)</b>. Supabase Inc. hat ihren Sitz in den USA; Übermittlungen sind durch die EU-Standardvertragsklauseln abgesichert.</li>
 <li><b>Apple</b> – Verteilung über App Store / TestFlight, Apple Push Notification service, «Mit Apple anmelden» (wenn du es nutzt).</li>
+<li><b>Google</b> – Verteilung über Google Play (Android).</li>
 <li><b>Google Firebase Cloud Messaging</b> – stellt Push-Mitteilungen auf dein Gerät zu (Push-Token und Inhalt der Mitteilung). Anmeldung mit Google (wenn angeboten und von dir genutzt).</li>
 <li><b>Kartenkacheln:</b> swisstopo (Bundesamt für Landestopografie), OpenFreeMap / OpenStreetMap, Geländedaten von AWS Open Data. Dein Gerät lädt die Kartenbilder direkt bei diesen Diensten; sie sehen deine IP-Adresse und den Kartenausschnitt.</li>
 <li><b>Wetter:</b> aviationweather.gov (NOAA) – nach einem Flug holt unser Server das METAR und den TAF von damals für Start- und Zielflugplatz, als Erinnerung in deinem Flugbuch; es werden nur Flugplatz-Codes und Zeiten übermittelt, keine Personendaten.</li>
 <li><b>ADS-B:</b> in der App zurzeit ausgeschaltet. Früher gespeicherte Daten bleiben geschützt und werden auf Wunsch gelöscht.</li>
 <li><b>Links</b> zu Flugplatz-Websites und Webcams öffnen sich in deinem Browser; dort gelten deren Datenschutzerklärungen.</li>
+<li><b>Resend</b> (USA) – verschickt Service-E-Mails an den Betreiber, z. B. eine Meldung zu Inhalten, mit Rufzeichen oder Vornamen der meldenden Person.</li>
+<li><b>E-Mail:</b> Nachrichten an hello@flydownwind.ch gehen über Google (Gmail, USA) ein.</li>
+<li>Push-Mitteilungen zu Chats enthalten den Namen der absendenden Person und den Anfang der Nachricht; sie werden über Apple und Google zugestellt.</li>
 <li>Die App wird mit Codemagic gebaut; Codemagic erhält keine Nutzerdaten.</li>
 </ul>
+<p><b>Übermittlung ins Ausland:</b> Apple, Google, GitHub, Resend und Supabase Inc. haben ihren Sitz in den USA. Ist ein Unternehmen unter dem Swiss-U.S. und EU-U.S. Data Privacy Framework zertifiziert, stützt sich die Übermittlung darauf, sonst auf die Standardvertragsklauseln (mit Schweizer Zusatz).</p>
 <p>Wir verkaufen keine Personendaten und geben sie nicht für Werbung weiter.</p>
 
 <h2>8. Aufbewahrung und Löschung</h2>
 <ul>
 <li>Deine Daten bleiben gespeichert, solange du ein Konto hast.</li>
 <li><b>Beta-Anmeldungen</b> löschen wir auf Wunsch (Nachricht an hello@flydownwind.ch) und spätestens sechs Monate nach dem öffentlichen Start der App.</li>
-<li><b>Einstellungen → Konto → Konto löschen</b> löscht Konto, Profil, Flüge, Tracks, Fotos, Nachrichten und alle anderen Personendaten sofort (und widerruft «Mit Apple anmelden»). Deine Meldungen und Fehlerberichte bleiben ohne Verbindung zu dir; Sicherungskopien unseres Anbieters werden innert höchstens 30 Tagen überschrieben.</li>
+<li><b>Einstellungen → Konto → Konto löschen</b> löscht Konto, Profil, Flüge, Tracks, Fotos, Nachrichten und alle anderen Personendaten sofort (und widerruft «Mit Apple anmelden»). Deine Meldungen werden mit dem Konto gelöscht; Fehlerberichte bleiben ohne Verbindung zu dir. Sicherungskopien unseres Anbieters werden innert höchstens 30 Tagen überschrieben.</li>
+<li><b>Live-Links</b> enden 2 Stunden nach der Landung, spätestens 14 Stunden nach dem Erstellen, falls keine Landung gemeldet wird; die Positionen werden 7 Tage nach dem Ende des Links gelöscht. <b>Erinnerungs-Links</b> gelten, bis du sie widerrufst oder dein Konto löschst.</li>
 <li><b>Export:</b> Einstellungen → Daten – Flugbuch als CSV und PDF, Tracks als GPX, alle deine Daten als JSON-Datei.</li>
 </ul>
 
@@ -114,9 +121,10 @@
 
 <h2>10. Kinder</h2>
 <p>Downwind ist für Piloten und Passagiere ab <b>16 Jahren</b> gedacht.</p>
+<p><b>Personen, die Downwind nicht nutzen:</b> Piloten können Vornamen von Passagieren erfassen, Passagiere markieren und einen Erinnerungs-Link teilen; Passagiere können auf der Erinnerungsseite eine Notiz hinterlassen, die der Pilot sieht. Familienmitglieder werden nur verbunden, wenn beide Seiten zustimmen. Der Pilot ist dafür verantwortlich, Passagiere zu fragen, bevor er sie erfasst oder Fotos von ihnen teilt. Wer nicht erscheinen möchte, kann den Piloten fragen oder an hello@flydownwind.ch schreiben; wir entfernen die Daten dann.</p>
 
 <h2>11. Diese Website</h2>
-<p>flydownwind.ch ist eine statische Website bei GitHub Pages (GitHub Inc., USA). GitHub bearbeitet technische Zugriffsdaten (z. B. IP-Adresse), um die Seiten auszuliefern und sicher zu halten. Wir verwenden keine Cookies, keine Analyse und keine externen Schriften oder Skripte.</p>
+<p>flydownwind.ch ist eine statische Website bei GitHub Pages (GitHub Inc., USA). GitHub bearbeitet technische Zugriffsdaten (z. B. IP-Adresse), um die Seiten auszuliefern und sicher zu halten. Wir verwenden keine Cookies und keine Analyse; Schriften und Skripte kommen von dieser Website. Die App-Demo, die Live-Seite und die Erinnerungsseite laden Kartenbilder von swisstopo, OpenFreeMap und AWS (Gelände), wenn sie eine Karte zeigen, und die Live- und Erinnerungsseite holen den Flug von unserem Server (Supabase, EU). Das Beta-Formular schickt deine Angaben an Supabase (EU).</p>
 
 <h2>12. Nicht zur Navigation</h2>
 <p>Downwind ist ein Flugbuch und eine Möglichkeit, Flüge zu teilen. Es ist nicht zur Navigation bestimmt und kein Dienst zur Flugverfolgung oder Alarmierung.</p>
