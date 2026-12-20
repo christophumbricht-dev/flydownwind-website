@@ -28,7 +28,7 @@
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="30" height="30">Downwind</a>
-<nav class="main" aria-label="Main"><a class="nav-home" href="/">Home</a><a class="nav-beta" href="/beta/">Beta</a><a class="nav-support" href="/support/" aria-current="page">Support</a><a class="nav-privacy" href="/privacy/">Privacy</a><a class="lang" href="/de/support/" hreflang="de" lang="de">Deutsch</a></nav></div></header>
+<nav class="main" aria-label="Main"><a class="nav-home" href="/">Home</a><a class="nav-beta" href="/beta/">Android</a><a class="nav-support" href="/support/" aria-current="page">Support</a><a class="nav-privacy" href="/privacy/">Privacy</a><a class="lang" href="/de/support/" hreflang="de" lang="de">Deutsch</a></nav></div></header>
 <main id="main">
 <div class="wrap prose"><h1>Support</h1>
 <p>Questions, problems or ideas: <a href="mailto:hello@flydownwind.ch">hello@flydownwind.ch</a> – or in the app under <b>Settings → Help &amp; legal → Send feedback</b>.</p>
@@ -39,7 +39,7 @@
 <details><summary>How do I delete my account?</summary><p>In the app: <b>Settings → Account → Delete account</b>. Your account, flights, tracks, photos, messages and all other data are deleted at once. Export first if you want to keep anything (<b>Settings → Data</b>: CSV, PDF, GPX, JSON). No longer have the app (iPhone or Android)? Write to <a href="mailto:hello@flydownwind.ch?subject=Delete%20my%20Downwind%20account">hello@flydownwind.ch</a> from the e-mail address of your account, subject «Delete my Downwind account» – we delete the account and all data within 30 days and confirm it by e-mail.</p></details>
 <details><summary>How do I report content or block a pilot?</summary><p>Tap <b>Report</b> on a flight, comment, chat message, review or profile. Moderators look at reports within 24 hours. On a pilot's profile you can also <b>Block pilot</b>.</p></details>
 <details><summary>Who sees my flights?</summary><p>Only confirmed wingmen (both of you agreed), passengers you tagged, or only you – you choose per flight.</p></details>
-<details><summary>Is there an Android app?</summary><p>Not yet – but Downwind runs in the browser: <a href="https://flydownwind.app">flydownwind.app</a> (Android, computer). Same account, same wingmen; in Chrome tap ⋮ → <b>Add to home screen</b>. Automatic recording works only in the iPhone app – record with your EFB app and import the track.</p></details>
+<details><summary>Is there an Android app?</summary><p>It is in the Google Play test, <a href="/beta/">you can join</a>. Downwind also runs in the browser: <a href="https://flydownwind.app">flydownwind.app</a> (Android, computer). Same account, same wingmen; in Chrome tap ⋮ → <b>Add to home screen</b>. Automatic recording works only on the iPhone. In the Android app you start the recording with one tap, in the browser you import the track from your EFB app.</p></details>
 <details><summary>I fly as a passenger – can I use Downwind?</summary><p>Yes. Choose <b>I fly along as passenger</b> when you start, or the role <b>Passenger</b> for a flight (with the pilot’s name, also when the pilot does not use Downwind). Your passenger flights get their own logbook and count for airfields, sectors and routes – never for a pilot logbook, PIC time or the 90-day rule.</p></details>
 <details><summary>Can I log airline flights?</summary><p>Yes, just for fun: role <b>Airline flight</b> with flight number and airline. Downwind suggests it by itself for very fast or high flights. Airline flights are only visible to you and count for nothing.</p></details>
 <details><summary>I do not know the ICAO code of an airfield.</summary><p>Just type the name – e.g. «Birrfeld» or «Bern». Downwind suggests matching airfields and stores the code.</p></details>
@@ -51,19 +51,19 @@
 <form method="dialog" class="signup-form" novalidate>
   <button class="signup-x" value="cancel" aria-label="Close" formnovalidate>×</button>
   <div class="signup-body">
-  <h2 id="signupTitle">Join the beta</h2><p class="muted">Downwind is tested on the iPhone with Apple TestFlight and on Android with a Google Play test. Leave your details and we will invite you by e-mail.</p>
+  <h2 id="signupTitle">Join the Android test</h2><p class="muted">The Android app is in a test on Google Play before it opens to everybody. Leave your details and we will invite you by e-mail.</p>
   <div class="two"><label>First name<input name="first" autocomplete="given-name" required maxlength="60"></label>
   <label>Last name<input name="last" autocomplete="family-name" required maxlength="60"></label></div>
-  <label>Your phone<select name="device" required><option value="iphone">iPhone (TestFlight beta)</option><option value="android">Android (Google Play test)</option><option value="other">Computer / other – web version</option></select></label>
-  <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="200"><small>Ideally the e-mail of your Apple ID (iPhone) or Google account (Android) – the invitation goes there.</small></label>
+  <label>Your phone<select name="device" required><option value="android">Android (Google Play test)</option><option value="other">Computer / other (web version)</option></select></label>
+  <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="200"><small>The e-mail of your Google account. The invitation goes there.</small></label>
   <label>How did you hear about Downwind?<select name="source" required><option value="">Please choose</option><option value="instagram">Instagram</option><option value="friends">Friends / pilot colleagues</option><option value="airfield">At the airfield</option><option value="club">Club / flying group</option><option value="search">Search (Google etc.)</option><option value="other">Other</option></select></label>
   <label>Tell us more (optional)<textarea name="note" rows="3" maxlength="1000" placeholder="e.g. what you fly, where you are based, what you expect from Downwind"></textarea></label>
   <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-  <label class="check"><input type="checkbox" name="consent" required> <span>I agree that Downwind stores these details to invite me to the beta, and I accept the <a href="/terms/" target="_blank" rel="noopener">beta terms</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
+  <label class="check"><input type="checkbox" name="consent" required> <span>I agree that Downwind stores these details to invite me to the test, and I accept the <a href="/terms/" target="_blank" rel="noopener">beta terms</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
   <p class="signup-err" role="alert" hidden data-err="That did not work. Please try again or write to" data-busy="Many sign-ups right now – please try again in a few minutes or write to"></p>
   <button class="btn" type="submit" data-sending="Sending …">Sign up</button>
   </div>
-  <div class="signup-ok" hidden><h2>Thank you!</h2><p class="ok-ios">We will invite you by e-mail via TestFlight in the next days. Tip: install <b>TestFlight</b> from the App Store already.</p><p class="ok-android" hidden>We will add you to the Android test in Google Play and send you the link by e-mail – it works with the e-mail of your Google account. Until then you can start in the browser: <a href="https://flydownwind.app">flydownwind.app</a>.</p><p class="ok-web" hidden>You can start right away in the browser: <a href="https://flydownwind.app">flydownwind.app</a> (same account, same wingmen; flights are imported from your EFB app). Tip: «Add to home screen».</p><p><a class="btn ghost" href="/beta/testerheft.pdf">Tester guide (PDF)</a></p></div>
+  <div class="signup-ok" hidden><h2>Thank you!</h2><p class="ok-android" hidden>We will add you to the Android test in Google Play and send you the link by e-mail – it works with the e-mail of your Google account. Until then you can start in the browser: <a href="https://flydownwind.app">flydownwind.app</a>.</p><p class="ok-web" hidden>You can start right away in the browser: <a href="https://flydownwind.app">flydownwind.app</a> (same account, same wingmen; flights are imported from your EFB app). Tip: «Add to home screen».</p></div>
 </form></dialog>
 <script src="/assets/signup.js" defer></script>
 </body>

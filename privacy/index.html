@@ -28,7 +28,7 @@
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="30" height="30">Downwind</a>
-<nav class="main" aria-label="Main"><a class="nav-home" href="/">Home</a><a class="nav-beta" href="/beta/">Beta</a><a class="nav-support" href="/support/">Support</a><a class="nav-privacy" href="/privacy/" aria-current="page">Privacy</a><a class="lang" href="/de/privacy/" hreflang="de" lang="de">Deutsch</a></nav></div></header>
+<nav class="main" aria-label="Main"><a class="nav-home" href="/">Home</a><a class="nav-beta" href="/beta/">Android</a><a class="nav-support" href="/support/">Support</a><a class="nav-privacy" href="/privacy/" aria-current="page">Privacy</a><a class="lang" href="/de/privacy/" hreflang="de" lang="de">Deutsch</a></nav></div></header>
 <main id="main">
 <div class="wrap prose">
 <h1>Privacy policy</h1>
@@ -61,7 +61,7 @@
 <li><b>Theory quiz (optional):</b> your answers to the theory questions (question, right or wrong, time, catalogue version) – private, only you see them, no ranking. If you report a question: reason, your text and the app language; admins see it to check the question.</li>
 <li><b>Feedback</b> you send: text, optional screenshot, app version and device type.</li>
 <li><b>Error reports:</b> error message, technical details, app version and platform, so we can fix problems.</li>
-<li><b>Beta sign-up on this website (optional):</b> first name, last name, e-mail address, how you heard of Downwind and your message – only to invite you to the TestFlight beta. The form sends these details to our database (Supabase, Frankfurt) only when you submit it.</li>
+<li><b>Beta sign-up on this website (optional):</b> first name, last name, e-mail address, how you heard of Downwind and your message – only to invite you to the beta (TestFlight or the Google Play test). The form sends these details to our database (Supabase, Frankfurt) only when you submit it.</li>
 <li><b>Verification (optional):</b> if you ask to be shown as the official account of an airfield or club, or as a flight instructor: the contact e-mail and message you enter; for instructors also a photo of the licence page with the FI certificate and its expiry date. Only Downwind admins see the request. <b>The photo is deleted as soon as the request is decided.</b> The verified role (e.g. “official account of LSZG”, “FI”) and the date are visible to signed-in pilots. Airfield accounts can send feedback on traffic circuits, optionally with a photo or PDF of the official circuit chart (only admins see it).</li>
 </ul>
 
@@ -132,19 +132,19 @@
 <form method="dialog" class="signup-form" novalidate>
   <button class="signup-x" value="cancel" aria-label="Close" formnovalidate>×</button>
   <div class="signup-body">
-  <h2 id="signupTitle">Join the beta</h2><p class="muted">Downwind is tested on the iPhone with Apple TestFlight and on Android with a Google Play test. Leave your details and we will invite you by e-mail.</p>
+  <h2 id="signupTitle">Join the Android test</h2><p class="muted">The Android app is in a test on Google Play before it opens to everybody. Leave your details and we will invite you by e-mail.</p>
   <div class="two"><label>First name<input name="first" autocomplete="given-name" required maxlength="60"></label>
   <label>Last name<input name="last" autocomplete="family-name" required maxlength="60"></label></div>
-  <label>Your phone<select name="device" required><option value="iphone">iPhone (TestFlight beta)</option><option value="android">Android (Google Play test)</option><option value="other">Computer / other – web version</option></select></label>
-  <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="200"><small>Ideally the e-mail of your Apple ID (iPhone) or Google account (Android) – the invitation goes there.</small></label>
+  <label>Your phone<select name="device" required><option value="android">Android (Google Play test)</option><option value="other">Computer / other (web version)</option></select></label>
+  <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="200"><small>The e-mail of your Google account. The invitation goes there.</small></label>
   <label>How did you hear about Downwind?<select name="source" required><option value="">Please choose</option><option value="instagram">Instagram</option><option value="friends">Friends / pilot colleagues</option><option value="airfield">At the airfield</option><option value="club">Club / flying group</option><option value="search">Search (Google etc.)</option><option value="other">Other</option></select></label>
   <label>Tell us more (optional)<textarea name="note" rows="3" maxlength="1000" placeholder="e.g. what you fly, where you are based, what you expect from Downwind"></textarea></label>
   <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-  <label class="check"><input type="checkbox" name="consent" required> <span>I agree that Downwind stores these details to invite me to the beta, and I accept the <a href="/terms/" target="_blank" rel="noopener">beta terms</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
+  <label class="check"><input type="checkbox" name="consent" required> <span>I agree that Downwind stores these details to invite me to the test, and I accept the <a href="/terms/" target="_blank" rel="noopener">beta terms</a>. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
   <p class="signup-err" role="alert" hidden data-err="That did not work. Please try again or write to" data-busy="Many sign-ups right now – please try again in a few minutes or write to"></p>
   <button class="btn" type="submit" data-sending="Sending …">Sign up</button>
   </div>
-  <div class="signup-ok" hidden><h2>Thank you!</h2><p class="ok-ios">We will invite you by e-mail via TestFlight in the next days. Tip: install <b>TestFlight</b> from the App Store already.</p><p class="ok-android" hidden>We will add you to the Android test in Google Play and send you the link by e-mail – it works with the e-mail of your Google account. Until then you can start in the browser: <a href="https://flydownwind.app">flydownwind.app</a>.</p><p class="ok-web" hidden>You can start right away in the browser: <a href="https://flydownwind.app">flydownwind.app</a> (same account, same wingmen; flights are imported from your EFB app). Tip: «Add to home screen».</p><p><a class="btn ghost" href="/beta/testerheft.pdf">Tester guide (PDF)</a></p></div>
+  <div class="signup-ok" hidden><h2>Thank you!</h2><p class="ok-android" hidden>We will add you to the Android test in Google Play and send you the link by e-mail – it works with the e-mail of your Google account. Until then you can start in the browser: <a href="https://flydownwind.app">flydownwind.app</a>.</p><p class="ok-web" hidden>You can start right away in the browser: <a href="https://flydownwind.app">flydownwind.app</a> (same account, same wingmen; flights are imported from your EFB app). Tip: «Add to home screen».</p></div>
 </form></dialog>
 <script src="/assets/signup.js" defer></script>
 </body>
