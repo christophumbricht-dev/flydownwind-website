@@ -177,10 +177,10 @@ function fit(){if(!frame)return;var k=box.clientWidth/390;frame.style.transform=
 function send(to){frame.contentWindow.postMessage({dw:"go",to:to},location.origin)}
 box.querySelector("[data-demo-start]").onclick=function(){start()};
 document.querySelectorAll("[data-demo-go]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-demo-go]").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true");start(b.dataset.demoGo);if(window.matchMedia("(max-width:820px)").matches)box.scrollIntoView({behavior:"smooth",block:"center"})}})})()</script>`; };
-// Offer for the first 100 accounts (Christoph, 20 Dec 2026). Pro is free for everybody today, so the 12 months start on the day Pro costs something.
+// Offer for the first 100 accounts (Christoph, 20 Dec 2026). Pro is free for everybody until 31 Dec 2027 (decided 25 Dec 2026); the 12 months start on 1 Jan 2028.
 const FIRST100 = {
-  en: ["Founding Pilot", "The first 100 pilots get 12 months of Pro.", "Pro is free for everybody right now. The day it starts to cost something, the first 100 pilots with a Downwind account keep it for another 12 months at no charge.", "You do nothing but create your account. The 12 months end on their own, nothing turns into a paid subscription."],
-  de: ["Founding Pilot", "Die ersten 100 Piloten bekommen 12 Monate Pro.", "Pro ist im Moment für alle gratis. Sobald es etwas kostet, behalten es die ersten 100 Piloten mit einem Downwind-Konto weitere 12 Monate gratis.", "Du musst nur dein Konto erstellen. Die 12 Monate enden von selbst, daraus wird kein bezahltes Abo."],
+  en: ["Founding Pilot", "The first 100 pilots get 12 months of Pro.", "Pro is free for everybody until 31 December 2027. From 1 January 2028, the first 100 pilots with a Downwind account keep it for another 12 months at no charge.", "You do nothing but create your account. The 12 months end on their own, nothing turns into a paid subscription."],
+  de: ["Founding Pilot", "Die ersten 100 Piloten bekommen 12 Monate Pro.", "Pro ist für alle gratis bis 31. Dezember 2027. Ab 1. Januar 2028 behalten es die ersten 100 Piloten mit einem Downwind-Konto weitere 12 Monate gratis.", "Du musst nur dein Konto erstellen. Die 12 Monate enden von selbst, daraus wird kein bezahltes Abo."],
 };
 const first100 = lang => { const [k, h, p, q] = FIRST100[lang];
   return `<section class="cta-card first100" id="first100"><div class="kicker">${k}</div><h2>${h}</h2><p>${p}</p><p class="muted">${q}</p></section>`; };
@@ -199,7 +199,7 @@ const home = {
       `<div class="wrap">` +
       first100("en") +
       points("Made for flying in Switzerland and Europe", [
-        ["Free", "No subscription to start.", "Recording, logbook, map, wingmen and clubs are free. Extras for later are marked – and free for everybody for now."],
+        ["Free", "No subscription to start.", "Recording, logbook, map, wingmen and clubs are free. Pro extras are marked with a small wing – and free for everybody until 31 December 2027."],
         ["Swiss & EASA", "Built around your rules.", "swisstopo national map, Swiss airfields, EASA logbook columns and the 90-day rule. In English, German, French, Italian and Spanish."],
         ["Privacy", "Your flights, your choice.", "No ads and no selling of data. You decide who sees each flight, and you can hide the start and end of your tracks."],
       ]) +
@@ -227,7 +227,7 @@ const home = {
       `<div class="wrap">` +
       first100("de") +
       points("Gemacht fürs Fliegen in der Schweiz und in Europa", [
-        ["Gratis", "Kein Abo zum Start.", "Aufzeichnung, Flugbuch, Karte, Wingmen und Clubs sind gratis. Extras für später sind markiert – und vorerst für alle gratis."],
+        ["Gratis", "Kein Abo zum Start.", "Aufzeichnung, Flugbuch, Karte, Wingmen und Clubs sind gratis. Pro-Extras sind mit einem kleinen Flügel markiert – und für alle gratis bis 31. Dezember 2027."],
         ["Schweiz & EASA", "Gebaut nach deinen Regeln.", "swisstopo-Landeskarte, Schweizer Flugplätze, EASA-Flugbuchspalten und die 90-Tage-Regel. Auf Deutsch, Englisch, Französisch, Italienisch und Spanisch."],
         ["Datenschutz", "Deine Flüge, deine Wahl.", "Keine Werbung, kein Verkauf von Daten. Du bestimmst, wer welchen Flug sieht, und kannst Start und Ende deiner Tracks ausblenden."],
       ]) +
