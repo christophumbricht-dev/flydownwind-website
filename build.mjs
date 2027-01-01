@@ -9,7 +9,7 @@ const UPDATED = { en: "11 December 2026", de: "11. Dezember 2026" };
 const POLICY_VERSION = { en: "1.0", de: "1.0" };   // version 1: released 11 Dec 2026 for the public launch (private operator)
 const MAIL = { hello: "hello@flydownwind.ch" };
 // Store links (TODO at launch: swap the text buttons for the official Apple/Google badges from their marketing pages): as soon as a link is filled in, the home page shows the store button instead of the beta sign-up (and hides the beta terms in the footer once both are set)
-const STORE = { ios: "https://apps.apple.com/app/downwind-fly-log-share/id6819140792", android: "" };
+const STORE = { ios: "https://apps.apple.com/ch/app/downwind-fly-log-share/id6819140792", android: "" };
 const LIVE = !!(STORE.ios || STORE.android);
 const BETA_OPEN = !(STORE.ios && STORE.android);   // the beta / Android-test sign-up stays until both stores are live
 // app demo on the home page: on once the real, anonymised flights are in app-demo/ (until then the screenshots are shown)
