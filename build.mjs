@@ -17,7 +17,7 @@ const DEMO_ON = true;
 // beta sign-up form → Supabase function beta_signup() (public anon key, like in the app; the table is readable by admins only)
 const SB = { url: "https://zjtezzimjqtcvvjkldlk.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqdGV6emltanF0Y3Z2amtsZGxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExMzM2MzQsImV4cCI6MjEwNjcwOTYzNH0.Uw-d5YKEWScnpUp25WQw7mfTMgFzOf6Vy9-ogvbQa2k" };
 const SIGNUP = {
-  en: { title: "Join the Android test", intro: "The Android app is in a test on Google Play before it opens to everybody. Leave your details and we will invite you by e-mail.",
+  en: { title: "Join the Android test", intro: "The Android test on Google Play starts soon. Leave your details and we will invite you by e-mail.",
     first: "First name", last: "Last name", email: "E-mail", emailHint: "The e-mail of your Google account. The invitation goes there.",
     device: "Your phone", devOpts: [["android", "Android (Google Play test)"], ["other", "Computer / other (web version)"]],
     source: "How did you hear about Downwind?", choose: "Please choose", opts: [["instagram", "Instagram"], ["friends", "Friends / pilot colleagues"], ["airfield", "At the airfield"], ["club", "Club / flying group"], ["search", "Search (Google etc.)"], ["other", "Other"]],
@@ -28,7 +28,7 @@ const SIGNUP = {
     okWeb: "You can start right away in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (same account, same wingmen; flights are imported from your EFB app). Tip: «Add to home screen».",
     okAndroid: "We will add you to the Android test in Google Play and send you the link by e-mail – it works with the e-mail of your Google account. Until then you can start in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a>.",
     guide: "Tester guide (PDF)", err: "That did not work. Please try again or write to", errBusy: "Many sign-ups right now – please try again in a few minutes or write to" },
-  de: { title: "Beim Android-Test mitmachen", intro: "Die Android-App ist bei Google Play im Test, bevor sie für alle aufgeht. Hinterlass deine Angaben, wir laden dich per E-Mail ein.",
+  de: { title: "Beim Android-Test mitmachen", intro: "Der Android-Test bei Google Play startet bald. Hinterlass deine Angaben, wir laden dich per E-Mail ein.",
     first: "Vorname", last: "Nachname", email: "E-Mail", emailHint: "Die E-Mail deines Google-Kontos. Dorthin kommt die Einladung.",
     device: "Dein Handy", devOpts: [["android", "Android (Google-Play-Test)"], ["other", "Computer / anderes (Web-Version)"]],
     source: "Wie bist du auf Downwind gekommen?", choose: "Bitte wählen", opts: [["instagram", "Instagram"], ["friends", "Freunde / Fliegerkollegen"], ["airfield", "Am Flugplatz"], ["club", "Club / Fliegergruppe"], ["search", "Suche (Google usw.)"], ["other", "Anderes"]],
@@ -204,7 +204,7 @@ const home = {
         ["Privacy", "Your flights, your choice.", "No ads and no selling of data. You decide who sees each flight, and you can hide the start and end of your tracks."],
       ]) +
       homeFaq("Questions", [
-        ["Which phones does Downwind run on?", "iPhone (Swiss App Store, from 1 January 2027; other countries follow). The Android app is in the Google Play test, <a href=\"/beta/\">you can join</a>. Automatic recording is on the iPhone; on Android you start the recording with one tap."],
+        ["Which phones does Downwind run on?", "iPhone (Swiss App Store, from 1 January 2027; other countries follow). The Android test on Google Play starts soon, <a href=\"/beta/\">you can sign up</a>. Automatic recording is on the iPhone; on Android you start the recording with one tap."],
         ["Does Downwind replace my official logbook?", "Downwind keeps your flights in the EASA logbook columns and exports them. Whether a digital logbook counts as your official one depends on your authority – keep your paper or official logbook as required."],
         ["Who sees my flights?", "New flights are visible to the wingmen you confirm. You can set each flight to «only me», hide the start and end of the track and delete your account at any time in the app."],
         ["Can I use Downwind to navigate?", "No. Downwind is not for navigation. Plan and fly with official charts, AIP, VAC and NOTAM."],
@@ -232,7 +232,7 @@ const home = {
         ["Datenschutz", "Deine Flüge, deine Wahl.", "Keine Werbung, kein Verkauf von Daten. Du bestimmst, wer welchen Flug sieht, und kannst Start und Ende deiner Tracks ausblenden."],
       ]) +
       homeFaq("Fragen", [
-        ["Auf welchen Handys läuft Downwind?", "iPhone (Schweizer App Store, ab 1. Januar 2027; weitere Länder folgen). Die Android-App ist bei Google Play im Test, <a href=\"/de/beta/\">du kannst mitmachen</a>. Die automatische Aufzeichnung gibt es auf dem iPhone; auf Android startest du die Aufzeichnung mit einem Tipp."],
+        ["Auf welchen Handys läuft Downwind?", "iPhone (Schweizer App Store, ab 1. Januar 2027; weitere Länder folgen). Der Android-Test bei Google Play startet bald, <a href=\"/de/beta/\">du kannst dich anmelden</a>. Die automatische Aufzeichnung gibt es auf dem iPhone; auf Android startest du die Aufzeichnung mit einem Tipp."],
         ["Ersetzt Downwind mein offizielles Flugbuch?", "Downwind führt deine Flüge in den EASA-Flugbuchspalten und exportiert sie. Ob ein digitales Flugbuch als offizielles gilt, entscheidet deine Behörde – führe dein Papier- oder offizielles Flugbuch wie vorgeschrieben weiter."],
         ["Wer sieht meine Flüge?", "Neue Flüge sehen die Wingmen, die du bestätigst. Du kannst jeden Flug auf «nur ich» stellen, Start und Ende des Tracks ausblenden und dein Konto jederzeit in der App löschen."],
         ["Kann ich mit Downwind navigieren?", "Nein. Downwind ist nicht zur Navigation bestimmt. Plane und fliege mit offiziellen Karten, AIP, VAC und NOTAM."],
@@ -247,10 +247,10 @@ const beta = {
   en: () => ({
     title: "Downwind for Android – test", desc: "How to join the Downwind test for Android on Google Play.",
     body: `<div class="wrap prose"><h1>Downwind for Android</h1>
-<p>The Android app is in a closed test on Google Play. Google asks for this test before an app opens to everybody, so every tester helps.</p>
+<p>The closed test of the Android app on Google Play starts soon. Google asks for this test before an app opens to everybody, so every tester helps.</p>
 <ol>
 <li><a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20Android" data-signup>Join the Android test</a> or write to <a href="mailto:${MAIL.hello}?subject=Downwind%20Android">${MAIL.hello}</a> with your name and the e-mail address of your Google account.</li>
-<li>We send you the link to the test by e-mail. Open it on your Android phone and accept the invitation.</li>
+<li>As soon as it starts, we send you the link to the test by e-mail. Open it on your Android phone and accept the invitation.</li>
 <li>Install Downwind from Google Play and please keep it installed for at least 14 days.</li>
 </ol>
 <p>Want to start right away? The web version <a href="https://flydownwind.app">flydownwind.app</a> runs in the browser with the same account. Flights are imported from your EFB app.</p>
@@ -264,10 +264,10 @@ const beta = {
   de: () => ({
     title: "Downwind für Android – Test", desc: "So machst du beim Android-Test von Downwind bei Google Play mit.",
     body: `<div class="wrap prose"><h1>Downwind für Android</h1>
-<p>Die Android-App ist bei Google Play in einem geschlossenen Test. Google verlangt ihn, bevor eine App für alle aufgeht. Jede Testerin und jeder Tester hilft also.</p>
+<p>Der geschlossene Test der Android-App bei Google Play startet bald. Google verlangt ihn, bevor eine App für alle aufgeht. Jede Testerin und jeder Tester hilft also.</p>
 <ol>
 <li><a class="btn" href="mailto:${MAIL.hello}?subject=Downwind%20Android" data-signup>Beim Android-Test mitmachen</a> oder schreib an <a href="mailto:${MAIL.hello}?subject=Downwind%20Android">${MAIL.hello}</a> mit deinem Namen und der E-Mail-Adresse deines Google-Kontos.</li>
-<li>Wir schicken dir den Link zum Test per E-Mail. Öffne ihn auf deinem Android-Handy und nimm die Einladung an.</li>
+<li>Sobald er startet, schicken wir dir den Link zum Test per E-Mail. Öffne ihn auf deinem Android-Handy und nimm die Einladung an.</li>
 <li>Installiere Downwind aus Google Play und lass die App bitte mindestens 14 Tage installiert.</li>
 </ol>
 <p>Du willst gleich loslegen? Die Web-Version <a href="https://flydownwind.app">flydownwind.app</a> läuft im Browser mit dem gleichen Konto. Flüge importierst du aus deiner EFB-App.</p>
@@ -293,7 +293,7 @@ ${faq([
   ["How do I delete my account?", "In the app: <b>Settings → Account → Delete account</b>. Your account, flights, tracks, photos, messages and all other data are deleted at once. Export first if you want to keep anything (<b>Settings → Data</b>: CSV, PDF, GPX, JSON). No longer have the app (iPhone or Android)? Write to <a href=\"mailto:hello@flydownwind.ch?subject=Delete%20my%20Downwind%20account\">hello@flydownwind.ch</a> from the e-mail address of your account, subject «Delete my Downwind account» – we delete the account and all data within 30 days and confirm it by e-mail."],
   ["How do I report content or block a pilot?", "Tap <b>Report</b> on a flight, comment, chat message, review or profile. Moderators look at reports within 24 hours. On a pilot's profile you can also <b>Block pilot</b>."],
   ["Who sees my flights?", "Only confirmed wingmen (both of you agreed), passengers you tagged, or only you – you choose per flight."],
-  ["Is there an Android app?", "It is in the Google Play test, <a href=\"/beta/\">you can join</a>. Downwind also runs in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (Android, computer). Same account, same wingmen; in Chrome tap ⋮ → <b>Add to home screen</b>. Automatic recording works only on the iPhone. In the Android app you start the recording with one tap, in the browser you import the track from your EFB app."],
+  ["Is there an Android app?", "The test on Google Play starts soon, <a href=\"/beta/\">you can sign up</a>. Downwind also runs in the browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (Android, computer). Same account, same wingmen; in Chrome tap ⋮ → <b>Add to home screen</b>. Automatic recording works only on the iPhone. In the Android app you start the recording with one tap, in the browser you import the track from your EFB app."],
   ["I fly as a passenger – can I use Downwind?", "Yes. Choose <b>I fly along as passenger</b> when you start, or the role <b>Passenger</b> for a flight (with the pilot’s name, also when the pilot does not use Downwind). Your passenger flights get their own logbook and count for airfields, sectors and routes – never for a pilot logbook, PIC time or the 90-day rule."],
   ["Can I log airline flights?", "Yes, just for fun: role <b>Airline flight</b> with flight number and airline. Downwind suggests it by itself for very fast or high flights. Airline flights are only visible to you and count for nothing."],
   ["I do not know the ICAO code of an airfield.", "Just type the name – e.g. «Birrfeld» or «Bern». Downwind suggests matching airfields and stores the code."],
@@ -313,7 +313,7 @@ ${faq([
   ["Wie lösche ich mein Konto?", "In der App: <b>Einstellungen → Konto → Konto löschen</b>. Konto, Flüge, Tracks, Fotos, Nachrichten und alle anderen Daten werden sofort gelöscht. Exportiere vorher, was du behalten willst (<b>Einstellungen → Daten</b>: CSV, PDF, GPX, JSON). Keine App mehr (iPhone oder Android)? Schreib an <a href=\"mailto:hello@flydownwind.ch?subject=Downwind-Konto%20l%C3%B6schen\">hello@flydownwind.ch</a>, und zwar von der E-Mail-Adresse deines Kontos, Betreff «Downwind-Konto löschen» – wir löschen das Konto und alle Daten innert 30 Tagen und bestätigen es per E-Mail."],
   ["Wie melde ich Inhalte oder blockiere einen Piloten?", "Tippe bei einem Flug, Kommentar, einer Chatnachricht, Bewertung oder einem Profil auf <b>Melden</b>. Moderatoren schauen Meldungen innert 24 Stunden an. Im Profil eines Piloten kannst du ihn auch <b>blockieren</b>."],
   ["Wer sieht meine Flüge?", "Nur bestätigte Wingmen (ihr habt beide zugestimmt), markierte Passagiere oder nur du – du wählst pro Flug."],
-  ["Gibt es eine Android-App?", "Sie ist bei Google Play im Test, <a href=\"/de/beta/\">du kannst mitmachen</a>. Downwind läuft auch im Browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (Android, Computer). Gleiches Konto, gleiche Wingmen; in Chrome ⋮ → <b>Zum Startbildschirm hinzufügen</b>. Die automatische Aufzeichnung gibt es nur auf dem iPhone. In der Android-App startest du sie mit einem Tipp, im Browser importierst du den Track aus deiner EFB-App."],
+  ["Gibt es eine Android-App?", "Der Test bei Google Play startet bald, <a href=\"/de/beta/\">du kannst dich anmelden</a>. Downwind läuft auch im Browser: <a href=\"https://flydownwind.app\">flydownwind.app</a> (Android, Computer). Gleiches Konto, gleiche Wingmen; in Chrome ⋮ → <b>Zum Startbildschirm hinzufügen</b>. Die automatische Aufzeichnung gibt es nur auf dem iPhone. In der Android-App startest du sie mit einem Tipp, im Browser importierst du den Track aus deiner EFB-App."],
   ["Ich fliege als Passagier mit – kann ich Downwind nutzen?", "Ja. Wähle beim Start <b>Ich fliege als Passagier/in mit</b> oder bei einem Flug die Rolle <b>Passagier</b> (mit dem Namen des Piloten, auch wenn er Downwind nicht nutzt). Deine Passagierflüge bekommen ein eigenes Flugbuch und zählen für Flugplätze, Sektoren und Routen – nie für ein Piloten-Flugbuch, PIC-Zeit oder die 90-Tage-Regel."],
   ["Kann ich Linienflüge erfassen?", "Ja, zum Spass: Rolle <b>Linienflug</b> mit Flugnummer und Airline. Bei sehr schnellen oder hohen Flügen schlägt Downwind das selbst vor. Linienflüge siehst nur du, und sie zählen nirgends."],
   ["Ich kenne den ICAO-Code eines Flugplatzes nicht.", "Tippe einfach den Namen – z. B. «Birrfeld» oder «Bern». Downwind schlägt passende Flugplätze vor und speichert den Code."],
